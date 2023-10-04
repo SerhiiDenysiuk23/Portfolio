@@ -70,12 +70,6 @@ const Skills = () => {
           </div>
         ))}
       </div>
-
-      {/*<div className="skills-table1">*/}
-      {/*  {*/}
-      {/*    fe_skills.map((item) => <div key={item}>{item}</div>)*/}
-      {/*  }*/}
-      {/*</div>*/}
     </section>
   );
 };

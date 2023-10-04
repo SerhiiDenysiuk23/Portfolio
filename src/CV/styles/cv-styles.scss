@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5em;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 10px;
+}
+
+main {
+  padding: 1.27cm;
+}
+
+h1, h2, h3 {
+  text-transform: uppercase;
+  padding: 5px 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 11px;
+  opacity: .5;
+}
+
+h3 {
+  font-size: 15px;
+  opacity: .5;
+  border-bottom: 1px dashed black;
+}
+
+a {
+  color: inherit;
+  //text-decoration: none;
+}
+
+#location svg {
+  fill: rgba(0, 0, 0, 0.4);
+}
+
+svg {
+  fill: white;
+  height: 1em;
+  width: 1em;
+  transform: translateY(15%);
+  margin-right: 5px;
+}
+
+.info-block {
+  margin: 10px 0;
+}
+
+#summary {
+  white-space: pre-line;
+  margin: 10px 0;
+  line-height: 1.5em;
+}
+
+#contacts {
+  width: 100%;
+  padding: 0 20px;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.contacts-content div {
+  margin: 15px 0;
+}
+
+table {
+  width: 100%;
+  /*margin: 10px 0;*/
+}
+
+td {
+  height: 1.5em;
+}
+
+#projects * {
+  line-height: 1.7em;
+}
+
+.project-title {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.project-from {
+  font-weight: bold;
+}
+
+.project-info {
+  margin-left: 1rem;
+}
+
+#education {
+  font-weight: bold;
+}
+
+.education-item {
+  margin: 1em 0;
+}
+
+.university, .date-edu {
+  display: inline-block;
+}
+
+.date-edu {
+  opacity: .5;
+  margin-left: 1em;
+  font-weight: normal;
+}
+
+#languages-block {
+  list-style: none;
+  margin-top: 1em;
+}
+
+#languages-block li {
+  display: inline-block;
+  margin-right: 2em;
+}
+
+.skills-table {
+  display: flex;
+  padding-top: 1em;
+  //padding: 50px 0;
+  gap: 1em;
+  justify-content: space-between;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  //gap: 20px;
+}
+
+@media print {
+  #contacts {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
