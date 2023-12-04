@@ -5,7 +5,7 @@ const Summary = () => {
   return (
     <div>
       <h1>Serhii Denysiuk</h1>
-      <h2>.NET DEVELOPER</h2>
+      <h2>React / .NET DEVELOPER</h2>
       <span id="location"><LocationIcon/> Zhytomyr, Ukraine</span>
       <div id="summary">{
         "Hello, my name is Serhii, and I am a full-stack developer from Zhytomyr, Ukraine.\n" +
