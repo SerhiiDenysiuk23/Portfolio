@@ -3,7 +3,7 @@ import {default as projectList} from "../../data/project-list.json"
 import ProjectItem from "./ProjectItem";
 
 
-const pickedProjectNames: string[] = ["UA DNA", "D&L", "Money Tracker"]
+const pickedProjectNames: string[] = ["D&L", "Money Tracker", "Marketing corporation"]
 
 const Projects = () => {
   const projects = projectList.filter(x => pickedProjectNames.includes(x.name))
