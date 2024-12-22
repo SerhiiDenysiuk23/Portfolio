@@ -5,13 +5,12 @@ const Summary = () => {
   return (
     <div>
       <h1>Serhii Denysiuk</h1>
-      <h2>React / .NET DEVELOPER</h2>
+      <h2>FRONT-END DEVELOPER</h2>
       <span id="location"><LocationIcon/> Zhytomyr, Ukraine</span>
       <div id="summary">{
-        "Hello, my name is Serhii, and I am a full-stack developer from Zhytomyr, Ukraine.\n" +
-        "My calling is to create magic through code.\n" +
-        "My experience in development, especially in teamwork, allows me to collaborate effectively and enhance projects alongside other professionals.\n" +
-        "I am always ready for new challenges and opportunities in the world of software development!"
+        `
+        I have over 2.5 years experience in web application development, specializing in front-end with React and TypeScript, and back-end with ASP.Net and Next.Js. My skills include working with MongoDB and MSSQL databases and creating responsive interfaces using SCSS. I am ready for new challenges and eager to learn modern technologies.
+        `
       }
       </div>
     </div>

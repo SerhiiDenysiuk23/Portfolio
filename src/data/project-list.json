@@ -136,5 +136,17 @@
       "formspree",
       "SCSS"
     ]
+  },
+  {
+    "name": "Re-tech",
+    "description": "Redesigned an e-commerce website specializing in electronics. Implemented a responsive interface, improved UI design and fixed bugs, enhancing the user experience. Utilized technologies such as HTML, CSS, jQuery, and Bootstrap5 to create clean and user-friendly layouts. Collaborated with a team of designers and developers to introduce new features and enhance the overall site appearance.",
+    "deployLink": "/",
+    "screenshotUrl": "./media/screenshots/marketing-corp.png",
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap 5",
+      "JQuery"
+    ]
   }
 ]
