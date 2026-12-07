@@ -63,7 +63,7 @@
   },
   {
     "name": "Money Manager",
-    "duration": "06.03.2023 - 09.22.2023",
+    "duration": "06.03.2023 - 22.09.2023",
     "description": "Designed and partially developed a mobile-first web app for expense tracking. Primarily responsible for the budgets page. Applied CQRS and Event Sourcing principles.",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
     "screenshotUrl": "./media/screenshots/time-tracker.jpg",
@@ -76,14 +76,13 @@
       "GraphQL",
       "SCSS",
       "ASP.Net",
-      "GraphQL",
       "Dapper",
       "MS SQL"
     ]
   },
   {
     "name": "Time Tracker",
-    "duration": "06.03.2023 - 09.22.2023",
+    "duration": "06.03.2023 - 22.09.2023",
     "description": "This is a time-tracker web application. I have been working on a list of users with search, sorting, pagination and export to XLSX/PDF.",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
     "screenshotUrl": "./media/screenshots/time-tracker.jpg",
@@ -96,7 +95,6 @@
       "GraphQL",
       "SCSS",
       "ASP.Net",
-      "GraphQL",
       "Dapper",
       "MS SQL"
     ]
@@ -143,7 +141,6 @@
       "GraphQL",
       "SCSS",
       "ASP.Net MVC",
-      "GraphQL",
       "Dapper",
       "MS SQL"
     ]
@@ -200,7 +197,6 @@
       "GraphQL",
       "SCSS",
       "ASP.Net",
-      "GraphQL",
       "Dapper",
       "MS SQL"
     ]
@@ -218,18 +214,6 @@
       "react-slick",
       "formspree",
       "SCSS"
-    ]
-  },
-  {
-    "name": "Re-tech",
-    "description": "Redesigned an e-commerce website specializing in electronics. Implemented a responsive interface, improved UI design and fixed bugs, enhancing the user experience. Utilized technologies such as HTML, CSS, jQuery, and Bootstrap5 to create clean and user-friendly layouts. Collaborated with a team of designers and developers to introduce new features and enhance the overall site appearance.",
-    "deployLink": "/",
-    "screenshotUrl": "./media/screenshots/marketing-corp.png",
-    "stack": [
-      "HTML",
-      "CSS",
-      "Bootstrap 5",
-      "JQuery"
     ]
   }
 ]
