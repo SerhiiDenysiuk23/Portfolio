@@ -24,3 +24,16 @@ yarn-error.log*
 
 .idea
 .vs
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (secrets)
+.env*
+!.env.example
+
+# vercel
+.vercel

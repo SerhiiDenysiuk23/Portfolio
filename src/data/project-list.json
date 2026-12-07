@@ -3,7 +3,7 @@
     "name": "Cardmates",
     "duration": "01.12.2024 - present",
     "description": "Gambling company. My tasks are related to website redesign.",
-    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "screenshotUrl": "/media/screenshots/gladiators.png",
     "stack": [
       "ASP.Net",
       "MVC",
@@ -16,7 +16,7 @@
     "name": "Gladiators",
     "duration": "03.10.2024 - present",
     "description": "Mobile online game. Developing the full backend. Using CQRS with MediatR. Writing unit tests with xUnit.",
-    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "screenshotUrl": "/media/screenshots/gladiators.png",
     "stack": [
       "ASP.Net",
       "EntityFramework",
@@ -30,7 +30,7 @@
     "duration": "07.06.2024 - 11.06.2024",
     "description": "Developed a functional online gadget store as part of a commissioned course project. Implemented key features such as product browsing, order processing, and admin panel.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/tech-store",
-    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "screenshotUrl": "/media/screenshots/time-tracker.jpg",
     "stack": [
       "HTML",
       "CSS",
@@ -42,7 +42,7 @@
     "duration": "17.05.2024 - 23.07.2024",
     "description": "Redesigned a gadget e-commerce store as part of a freelance project.",
     "deployLink": "https://re-tech.com.ua/",
-    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "screenshotUrl": "/media/screenshots/time-tracker.jpg",
     "stack": [
       "HTML",
       "CSS",
@@ -54,7 +54,7 @@
     "duration": "30.04.2024 - 03.02.2025",
     "deployLink": "https://www.e-orenda.com/",
     "description": "Educational project for tracking rent and utility payments. My tasks were mainly to fix bugs and finalize the functionality.",
-    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "screenshotUrl": "/media/screenshots/gladiators.png",
     "stack": [
       "Next.Js",
       "TS",
@@ -66,7 +66,7 @@
     "duration": "06.03.2023 - 22.09.2023",
     "description": "Designed and partially developed a mobile-first web app for expense tracking. Primarily responsible for the budgets page. Applied CQRS and Event Sourcing principles.",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
-    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "screenshotUrl": "/media/screenshots/time-tracker.jpg",
     "stack": [
       "TypeScript",
       "React",
@@ -85,7 +85,7 @@
     "duration": "06.03.2023 - 22.09.2023",
     "description": "This is a time-tracker web application. I have been working on a list of users with search, sorting, pagination and export to XLSX/PDF.",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
-    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "screenshotUrl": "/media/screenshots/time-tracker.jpg",
     "stack": [
       "TypeScript",
       "React",
@@ -104,7 +104,7 @@
     "description": "A website where you can view the latest news in space.",
     "deployLink": "https://spacenewssite.netlify.app",
     "githubLink": "https://github.com/SerhiiDenysiuk23/space-news-react",
-    "screenshotUrl": "./media/screenshots/space-news.png",
+    "screenshotUrl": "/media/screenshots/space-news.png",
     "stack": [
       "TypeScript",
       "React",
@@ -119,7 +119,7 @@
     "description": "A website where you can calculate the amount from one currency to another at the current rate of the NBU.",
     "deployLink": "https://exchangeratesreact.netlify.app/",
     "githubLink": "https://github.com/SerhiiDenysiuk23/Exchange-rates-react",
-    "screenshotUrl": "./media/screenshots/exchange-rates.png",
+    "screenshotUrl": "/media/screenshots/exchange-rates.png",
     "stack": [
       "TypeScript",
       "React",
@@ -131,7 +131,7 @@
     "name": "To Do List",
     "description": "A web application in which you can edit, delete and create tasks with a name, description, category selection and deadline (all optional). You can also create your own categories. Initially the project was implemented using ASP.Net MVC, but then GraphQL and React were added.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/ToDoList",
-    "screenshotUrl": "./media/screenshots/todolist.png",
+    "screenshotUrl": "/media/screenshots/todolist.png",
     "stack": [
       "TypeScript",
       "React",
@@ -150,7 +150,7 @@
     "description": "Volunteer project, which is designed to introduce people to Ukrainian culture. I worked on sections: PLACES, BRANDS, SOLUTIONS. We used a ready-made solution as a slider - react-slick. The project is currently on pause due to reasons beyond our control.",
     "deployLink": "https://digitaldreamvolonteerproject.netlify.app/",
     "githubLink": "https://github.com/SerhiiDenysiuk23/DigitalDreamVolonteerProject",
-    "screenshotUrl": "./media/screenshots/ua-dna.png",
+    "screenshotUrl": "/media/screenshots/ua-dna.png",
     "stack": [
       "TypeScript",
       "React",
@@ -164,7 +164,7 @@
     "description": "A website where you can see a list of Pokemon with their name, avatar, type and the basic stats. The useContext and useReducer hooks were used to manage the application state.",
     "deployLink": "https://luxury-squirrel-17d2ba.netlify.app/",
     "githubLink": "https://github.com/SerhiiDenysiuk23/pokedex",
-    "screenshotUrl": "./media/screenshots/pokedex.png",
+    "screenshotUrl": "/media/screenshots/pokedex.png",
     "stack": [
       "TypeScript",
       "React",
@@ -175,7 +175,7 @@
     "name": "D&L",
     "description": "Restaurant website where you can view the menu and order delivery. The useContext and useReducer hooks were used to manage the application state. My task was to completely develop the frontend from a figma layout. The project is currently on pause at the request of the customer.",
     "deployLink": "https://deft-zabaione-f4be32.netlify.app/",
-    "screenshotUrl": "./media/screenshots/d_and_l.png",
+    "screenshotUrl": "/media/screenshots/d_and_l.png",
     "stack": [
       "TypeScript",
       "React",
@@ -187,7 +187,7 @@
     "description": "This is a money manager - web application for control your expenses and incomes. The project used CQRS and Event Sourcing, thanks to which it is possible to return the application state from any time. I worked on the ui/ux of the application, categories and implemented budgets.",
     "deployLink": "https://money-tracker-production-7a87.up.railway.app/",
     "githubLink": "https://github.com/botanick02/Money-Tracker",
-    "screenshotUrl": "./media/screenshots/money-tracker.png",
+    "screenshotUrl": "/media/screenshots/money-tracker.png",
     "stack": [
       "TypeScript",
       "React",
@@ -205,7 +205,7 @@
     "name": "Marketing corporation",
     "description": "landing page of one company. There is a 3D animation on the page, which was implemented with the help of three.js. For sending CV used formspree. The customer was very satisfied with this work.",
     "deployLink": "https://marketingcorporation.com.ua/",
-    "screenshotUrl": "./media/screenshots/marketing-corp.png",
+    "screenshotUrl": "/media/screenshots/marketing-corp.png",
     "stack": [
       "TypeScript",
       "React",
