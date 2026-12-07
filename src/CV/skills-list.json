@@ -1,6 +1,6 @@
 [
   "HTML / CSS",
-  "Sass / SCSS",
+  "Sass / SCSS / Less",
   "JQuery",
   "JS / TS",
   "React / Next.js",
@@ -10,13 +10,17 @@
   "Three.js",
   "Apollo Client",
   "GraphQL / Rest API",
+  "Gulp",
   "Figma",
   "C#",
   "ASP.Net",
   "Web API / MVC",
+  "SignalR",
+  "xUnit",
   "Dapper",
   "Entity Framework",
   "MS SQL",
+  "MySQL",
   "MongoDB",
   "Git"
 ]

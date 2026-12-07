@@ -9,7 +9,7 @@ const Summary = () => {
       <span id="location"><LocationIcon/> Zhytomyr, Ukraine</span>
       <div id="summary">{
         `
-        I have over 2.5 years experience in web application development, specializing in front-end with React and TypeScript, and back-end with ASP.Net and Next.Js. My skills include working with MongoDB and MSSQL databases and creating responsive interfaces using SCSS. I am ready for new challenges and eager to learn modern technologies.
+        I have over 3 years experience in web application development, specializing in front-end with React and TypeScript, and back-end with ASP.Net and Next.Js. My skills include working with SQL and noSQL databases and creating responsive interfaces using SCSS. I am ready for new challenges and eager to learn modern technologies.
         `
       }
       </div>

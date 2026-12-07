@@ -1,6 +1,89 @@
 [
   {
+    "name": "Cardmates",
+    "duration": "01.12.2024 - present",
+    "description": "Gambling company. My tasks are related to website redesign.",
+    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "stack": [
+      "ASP.Net",
+      "MVC",
+      "JQuery",
+      "Less",
+      "Gulp"
+    ]
+  },
+  {
+    "name": "Gladiators",
+    "duration": "03.10.2024 - present",
+    "description": "Mobile online game. Developing the full backend. Using CQRS with MediatR. Writing unit tests with xUnit.",
+    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "stack": [
+      "ASP.Net",
+      "EntityFramework",
+      "MySQL",
+      "SignalR",
+      "xUnit"
+    ]
+  },
+  {
+    "name": "Tech Store",
+    "duration": "07.06.2024 - 11.06.2024",
+    "description": "Developed a functional online gadget store as part of a commissioned course project. Implemented key features such as product browsing, order processing, and admin panel.",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/tech-store",
+    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JQuery"
+    ]
+  },
+  {
+    "name": "Re-Tech",
+    "duration": "17.05.2024 - 23.07.2024",
+    "description": "Redesigned a gadget e-commerce store as part of a freelance project.",
+    "deployLink": "https://re-tech.com.ua/",
+    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JQuery"
+    ]
+  },
+  {
+    "name": "e-orenda",
+    "duration": "30.04.2024 - 03.02.2025",
+    "deployLink": "https://www.e-orenda.com/",
+    "description": "Educational project for tracking rent and utility payments. My tasks were mainly to fix bugs and finalize the functionality.",
+    "screenshotUrl": "./media/screenshots/gladiators.png",
+    "stack": [
+      "Next.Js",
+      "TS",
+      "SCSS"
+    ]
+  },
+  {
+    "name": "Money Manager",
+    "duration": "06.03.2023 - 09.22.2023",
+    "description": "Designed and partially developed a mobile-first web app for expense tracking. Primarily responsible for the budgets page. Applied CQRS and Event Sourcing principles.",
+    "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
+    "screenshotUrl": "./media/screenshots/time-tracker.jpg",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Redux",
+      "RxJS",
+      "redux-observable",
+      "GraphQL",
+      "SCSS",
+      "ASP.Net",
+      "GraphQL",
+      "Dapper",
+      "MS SQL"
+    ]
+  },
+  {
     "name": "Time Tracker",
+    "duration": "06.03.2023 - 09.22.2023",
     "description": "This is a time-tracker web application. I have been working on a list of users with search, sorting, pagination and export to XLSX/PDF.",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
     "screenshotUrl": "./media/screenshots/time-tracker.jpg",

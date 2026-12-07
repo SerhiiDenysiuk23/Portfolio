@@ -5,6 +5,7 @@ const ProjectItem: React.FC<{ project: ProjectType }> = ({project}) => {
   return (
     <div className="project">
       <div className="project-title">{project.name}</div>
+      <div className=""><b>Duration:</b> {project.duration}</div>
       {
         project.githubLink &&
         <div className="project-github-link"><b>GitHub Link:</b> <a

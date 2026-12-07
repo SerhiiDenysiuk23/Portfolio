@@ -3,11 +3,11 @@ import {default as projectList} from "../../data/project-list.json"
 import ProjectItem from "./ProjectItem";
 
 
-const pickedProjectNames: string[] = ["D&L", "Money Tracker", "Marketing corporation"]
+const pickedProjectNames: string[] = ["Cardmates", "Gladiators", "Tech Store", "Re-Tech", "e-orenda", "Money Manager"]
 
 const Projects = () => {
   const projects = projectList.filter(x => pickedProjectNames.includes(x.name))
-  const reversed = projects.reverse()
+  const reversed = projects
   return (
     <div className="info-block" id="projects">
       <h3>Projects</h3>

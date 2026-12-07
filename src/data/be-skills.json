@@ -3,6 +3,8 @@
   "ASP.Net",
   "Web API",
   "MVC",
+  "SignalR",
+  "xUnit",
   "GraphQL",
   "Dapper",
   "Entity Framework",
