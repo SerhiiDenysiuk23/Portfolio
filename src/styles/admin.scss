@@ -1,0 +1,126 @@
+@use "sass:color";
+@use "portfolio/vars" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: $background;
+  color: $primary-font-color;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+.admin {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid $primary;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+  }
+}
+
+.button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid $primary-font-color;
+  border-radius: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: inherit;
+
+  &:hover {
+    background: $primary;
+  }
+
+  &--primary {
+    background: $primary-font-color;
+    color: $background;
+
+    &:hover {
+      background: color.adjust($primary-font-color, $lightness: -10%);
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+
+  &__item {
+    background: $primary;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  &__value {
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  &__label {
+    opacity: .7;
+  }
+}
+
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  &__card {
+    width: 100%;
+    max-width: 360px;
+    background: $primary;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  &__error {
+    background: rgba(220, 80, 80, .2);
+    border: 1px solid rgba(220, 80, 80, .6);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+.muted {
+  opacity: .7;
+}

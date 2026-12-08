@@ -80,3 +80,19 @@ export const getProfile = cache(async (): Promise<Profile> => {
     languages: doc.languages.map((item) => ({ name: item.name, level: item.level })),
   };
 });
+
+export interface ContentStats {
+  projects: number;
+  published: number;
+  inCv: number;
+}
+
+export async function getContentStats(): Promise<ContentStats> {
+  await connectToDatabase();
+  const [projects, published, inCv] = await Promise.all([
+    ProjectModel.countDocuments(),
+    ProjectModel.countDocuments({ published: true }),
+    ProjectModel.countDocuments({ published: true, showInCv: true }),
+  ]);
+  return { projects, published, inCv };
+}

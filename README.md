@@ -8,8 +8,9 @@ Personal portfolio site and printable CV, built with Next.js (App Router), TypeS
 | ----- | ----------- |
 | `/`   | Portfolio: about, skills, projects, contacts |
 | `/cv` | One-page CV, styled for printing / saving as PDF |
+| `/admin` | Content management (GitHub sign-in, single admin) |
 
-The two pages use separate root layouts (`src/app/(portfolio)` and `src/app/(cv)`), so each loads only its own global stylesheet.
+Each area has its own root layout (`src/app/(portfolio)`, `(cv)`, `(admin)`), so each loads only its own global stylesheet.
 
 ## Development
 
@@ -40,3 +41,9 @@ Projects are sorted by `startDate` (newest first); undated projects go last. A p
 Pages are static and regenerated from the database at most once an hour.
 
 The initial content lives in `scripts/seed-data/` and `scripts/seed.ts`.
+
+## Admin
+
+`/admin` is protected with Auth.js (GitHub OAuth). Only the GitHub account whose numeric id equals `ADMIN_GITHUB_ID` can sign in; sessions are encrypted JWT cookies, so no user data is stored in the database. See `.env.example` for the required variables.
+
+Every admin page and server action must call `requireAdmin()` from `src/lib/auth-guard.ts`.
