@@ -124,3 +124,263 @@ a {
 .muted {
   opacity: .7;
 }
+
+$danger: rgb(220, 80, 80);
+$success: rgb(90, 190, 120);
+$input-background: rgba(255, 255, 255, .06);
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 4px;
+
+  a {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    opacity: .75;
+
+    &:hover {
+      background: $primary;
+      opacity: 1;
+    }
+
+    &.active {
+      background: $primary;
+      opacity: 1;
+    }
+  }
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    margin-bottom: 0;
+  }
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: .5;
+    cursor: wait;
+  }
+
+  &--small {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  &--danger {
+    border-color: $danger;
+    color: $danger;
+
+    &:hover {
+      background: rgba($danger, .15);
+    }
+  }
+}
+
+/* ---------- table ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+
+  th,
+  td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid $primary;
+    vertical-align: middle;
+  }
+
+  th {
+    font-weight: 500;
+    opacity: .7;
+    font-size: 13px;
+  }
+
+  &__row--muted td:first-child {
+    opacity: .55;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
+
+.toggle {
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px dashed rgba($primary-font-color, .4);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: transparent;
+  color: inherit;
+  opacity: .7;
+
+  &--on {
+    border: 1px solid $success;
+    background: rgba($success, .15);
+    opacity: 1;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 860px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  &__group {
+    border: 1px solid $primary;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    legend {
+      padding: 0 6px;
+      font-weight: 600;
+    }
+  }
+
+  &__checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-size: 13px;
+    opacity: .8;
+  }
+
+  input:not([type='checkbox']),
+  textarea {
+    font: inherit;
+    color: inherit;
+    background: $input-background;
+    border: 1px solid $primary;
+    border-radius: 6px;
+    padding: 8px 10px;
+    width: 100%;
+
+    &:focus {
+      outline: 2px solid rgba($primary-font-color, .5);
+      outline-offset: 1px;
+    }
+  }
+
+  input[type='date'] {
+    color-scheme: dark;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  &__hint {
+    opacity: .6;
+  }
+
+  &__error {
+    color: $danger;
+  }
+
+  &--invalid {
+    input,
+    textarea {
+      border-color: $danger !important;
+    }
+  }
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.alert {
+  border-radius: 6px;
+  padding: 10px 14px;
+
+  &--error {
+    background: rgba($danger, .15);
+    border: 1px solid rgba($danger, .6);
+  }
+
+  &--success {
+    background: rgba($success, .15);
+    border: 1px solid rgba($success, .6);
+  }
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+
+  &__row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+  }
+}
+
+.screenshot-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  img {
+    max-width: 320px;
+    border-radius: 6px;
+    border: 1px solid $primary;
+  }
+}

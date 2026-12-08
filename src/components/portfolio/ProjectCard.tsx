@@ -23,7 +23,7 @@ const ProjectCard: React.FC<{project: ProjectType}> = ({project}) => {
     <div onMouseLeave={() => {setIsExpanded(false)}} className={'card'}>
       <div className={'card__image'}>
         {project.screenshotUrl && (
-          // eslint-disable-next-line @next/next/no-img-element -- screenshots move to next/image together with upload storage in stage 4
+          // eslint-disable-next-line @next/next/no-img-element -- plain img keeps the existing card layout
           <img src={project.screenshotUrl} alt={`${project.name} screenshot`}/>
         )}
       </div>

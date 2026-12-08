@@ -47,3 +47,7 @@ The initial content lives in `scripts/seed-data/` and `scripts/seed.ts`.
 `/admin` is protected with Auth.js (GitHub OAuth). Only the GitHub account whose numeric id equals `ADMIN_GITHUB_ID` can sign in; sessions are encrypted JWT cookies, so no user data is stored in the database. See `.env.example` for the required variables.
 
 Every admin page and server action must call `requireAdmin()` from `src/lib/auth-guard.ts`.
+
+From the admin you can create, edit, hide and delete projects (with screenshot upload) and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
+
+Uploaded screenshots are served from `/uploads/<key>`. They are stored in Netlify Blobs when running on Netlify, and in `.data/uploads/` (gitignored) locally; force either with `UPLOADS_STORAGE=netlify|local`.

@@ -26,7 +26,7 @@ function toProjectView(doc: ProjectRecord): ProjectType {
 
 // Newest first; undated projects (missing startDate sorts lowest) go last,
 // keeping their insertion order.
-const PROJECT_SORT = { startDate: -1, _id: 1 } as const;
+export const PROJECT_SORT = { startDate: -1, _id: 1 } as const;
 
 export async function getProjects(): Promise<ProjectType[]> {
   await connectToDatabase();

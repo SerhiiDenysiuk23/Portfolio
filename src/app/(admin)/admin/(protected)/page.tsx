@@ -1,37 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { signOut } from '@/auth';
 import { requireAdmin } from '@/lib/auth-guard';
 import { getContentStats } from '@/lib/data';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
 export default async function AdminDashboardPage() {
-  const session = await requireAdmin();
+  await requireAdmin();
   const stats = await getContentStats();
 
-  async function signOutAction() {
-    'use server';
-    await signOut({ redirectTo: '/admin/login' });
-  }
-
   return (
-    <div className="admin">
-      <header className="admin__header">
-        <h1>Dashboard</h1>
-        <div className="admin__user">
-          {session.user.image && (
-            // eslint-disable-next-line @next/next/no-img-element -- small external avatar
-            <img src={session.user.image} alt="" />
-          )}
-          <span>{session.user.login ?? session.user.name}</span>
-          <form action={signOutAction}>
-            <button type="submit" className="button">
-              Sign out
-            </button>
-          </form>
-        </div>
-      </header>
+    <>
+      <h1>Dashboard</h1>
 
       <section className="stats">
         <div className="stats__item">
@@ -48,9 +28,17 @@ export default async function AdminDashboardPage() {
         </div>
       </section>
 
-      <p className="muted">
-        <Link href="/">Open site</Link> · <Link href="/cv">Open CV</Link>
-      </p>
-    </div>
+      <div className="form__actions">
+        <Link href="/admin/projects/new" className="button button--primary">
+          + Add project
+        </Link>
+        <Link href="/admin/profile" className="button">
+          Edit profile
+        </Link>
+        <Link href="/cv" className="button">
+          Open CV
+        </Link>
+      </div>
+    </>
   );
 }
