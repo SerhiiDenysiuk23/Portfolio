@@ -82,8 +82,14 @@ async function createNetlifyDriver(): Promise<StorageDriver> {
   };
 }
 
+/** Netlify provides the Blobs context either as an env var or as a global (same lookup as @netlify/blobs). */
+function hasNetlifyBlobsContext(): boolean {
+  const globalContext = (globalThis as { netlifyBlobsContext?: unknown }).netlifyBlobsContext;
+  return Boolean(process.env.NETLIFY_BLOBS_CONTEXT || globalContext);
+}
+
 function getDriver(): Promise<StorageDriver> {
-  const mode = process.env.UPLOADS_STORAGE ?? (process.env.NETLIFY_BLOBS_CONTEXT ? 'netlify' : 'local');
+  const mode = process.env.UPLOADS_STORAGE || (hasNetlifyBlobsContext() ? 'netlify' : 'local');
   return mode === 'netlify' ? createNetlifyDriver() : Promise.resolve(localDriver);
 }
 

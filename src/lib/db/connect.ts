@@ -13,7 +13,9 @@ export function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   globalForMongoose.mongooseConnection ??= mongoose
-    .connect(uri, { serverSelectionTimeoutMS: 10_000 })
+    // Small pool: on Netlify every function instance opens its own connections,
+    // and the free Atlas tier allows ~500 in total.
+    .connect(uri, { serverSelectionTimeoutMS: 10_000, maxPoolSize: 5 })
     .catch((error) => {
       // Don't cache a failed attempt, so the next request can retry.
       globalForMongoose.mongooseConnection = undefined;

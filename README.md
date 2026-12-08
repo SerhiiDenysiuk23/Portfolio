@@ -51,3 +51,21 @@ Every admin page and server action must call `requireAdmin()` from `src/lib/auth
 From the admin you can create, edit, hide and delete projects (with screenshot upload) and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
 
 Uploaded screenshots are served from `/uploads/<key>`. They are stored in Netlify Blobs when running on Netlify, and in `.data/uploads/` (gitignored) locally; force either with `UPLOADS_STORAGE=netlify|local`.
+
+## Deployment (Netlify)
+
+Netlify builds the site with its Next.js adapter (`netlify.toml`, Node version from `.nvmrc`). Set these environment variables in the Netlify UI for all scopes (builds need the database to prerender pages):
+
+| Variable | Value |
+| -------- | ----- |
+| `MONGODB_URI` | MongoDB Atlas connection string (Atlas network access must allow `0.0.0.0/0`, Netlify has no static IPs) |
+| `AUTH_SECRET` | A new random secret, not the local one |
+| `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth App with redirect URI `https://<site>/api/auth/callback/github` |
+| `ADMIN_GITHUB_ID` | Numeric GitHub id of the admin |
+| `UPLOADS_STORAGE` | `netlify` |
+
+Seed an empty production database once from your machine (PowerShell):
+
+```powershell
+$env:MONGODB_URI = "<atlas connection string>"; npm run seed; Remove-Item Env:MONGODB_URI
+```
