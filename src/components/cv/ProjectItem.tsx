@@ -1,4 +1,4 @@
-import type { ProjectType } from '@/types/project';
+import type { ProjectType } from '@/types/content';
 
 const ProjectItem = ({ project }: { project: ProjectType }) => {
   return (

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { splitIntoColumns } from '@/lib/columns';
-import type { SkillGroups } from '@/types/project';
+import type { SkillGroups } from '@/types/content';
 
 type SkillFilter = 'fe' | 'be';
 

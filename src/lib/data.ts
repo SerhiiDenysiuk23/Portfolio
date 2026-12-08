@@ -1,31 +1,82 @@
-import projectList from '@/data/project-list.json';
-import frontendSkills from '@/data/fe-skills.json';
-import backendSkills from '@/data/be-skills.json';
-import cvSkills from '@/data/cv-skills.json';
-import type { ProjectType, SkillGroups } from '@/types/project';
+import 'server-only';
+import { cache } from 'react';
+import { connectToDatabase } from '@/lib/db/connect';
+import { ProjectModel, type ProjectDoc } from '@/lib/db/models/Project';
+import { ProfileModel } from '@/lib/db/models/Profile';
+import { formatDuration } from '@/lib/format';
+import type { Profile, ProjectType } from '@/types/content';
 
-// Single entry point for site data. For now it reads the JSON files;
-// in stage 2 these functions switch to Prisma queries. They are already
-// async so pages and components won't need to change.
+// Single entry point for site content. Returns plain objects (no Mongoose
+// documents / ObjectIds) so results can be passed to client components.
 
-const projects: ProjectType[] = projectList;
+type ProjectRecord = ProjectDoc & { _id: { toString(): string } };
 
-// Projects shown in the CV. Stage 2 replaces this with a `showInCv` flag in the DB.
-const CV_PROJECT_NAMES = ['Cardmates', 'Gladiators', 'Tech Store', 'Re-Tech', 'e-orenda', 'Money Manager'];
+function toProjectView(doc: ProjectRecord): ProjectType {
+  return {
+    id: doc._id.toString(),
+    name: doc.name,
+    duration: formatDuration(doc.startDate, doc.endDate),
+    githubLink: doc.githubLink ?? undefined,
+    deployLink: doc.deployLink ?? undefined,
+    description: doc.description,
+    screenshotUrl: doc.screenshotUrl ?? undefined,
+    stack: doc.stack,
+  };
+}
 
-/** All projects, in the order they appear in the data file (newest first). */
+// Newest first; undated projects (missing startDate sorts lowest) go last,
+// keeping their insertion order.
+const PROJECT_SORT = { startDate: -1, _id: 1 } as const;
+
 export async function getProjects(): Promise<ProjectType[]> {
-  return projects;
+  await connectToDatabase();
+  const docs = await ProjectModel.find({ published: true }).sort(PROJECT_SORT).lean<ProjectRecord[]>();
+  return docs.map(toProjectView);
 }
 
 export async function getCvProjects(): Promise<ProjectType[]> {
-  return projects.filter((project) => CV_PROJECT_NAMES.includes(project.name));
+  await connectToDatabase();
+  const docs = await ProjectModel.find({ published: true, showInCv: true }).sort(PROJECT_SORT).lean<ProjectRecord[]>();
+  return docs.map(toProjectView);
 }
 
-export async function getSkills(): Promise<SkillGroups> {
-  return { frontend: frontendSkills, backend: backendSkills };
-}
+/** Cached per request, so layout metadata and the page share one query. */
+export const getProfile = cache(async (): Promise<Profile> => {
+  await connectToDatabase();
+  const doc = await ProfileModel.findOne({ key: 'main' }).lean();
+  if (!doc) {
+    throw new Error('Profile not found in the database. Run `npm run seed` first.');
+  }
+  // Mongoose types nested objects as optional; the schema makes every contact field required.
+  const { contacts } = doc;
+  if (!contacts) {
+    throw new Error('Profile document has no contacts.');
+  }
 
-export async function getCvSkills(): Promise<string[]> {
-  return cvSkills;
-}
+  return {
+    fullName: doc.fullName,
+    cvTitle: doc.cvTitle,
+    location: doc.location,
+    cvSummary: doc.cvSummary,
+    about: doc.about,
+    contacts: {
+      email: contacts.email,
+      phone: contacts.phone,
+      telegram: contacts.telegram,
+      linkedin: contacts.linkedin,
+      github: contacts.github,
+      website: contacts.website,
+    },
+    skills: {
+      frontend: [...(doc.skills?.frontend ?? [])],
+      backend: [...(doc.skills?.backend ?? [])],
+      cv: [...(doc.skills?.cv ?? [])],
+    },
+    education: doc.education.map((item) => ({
+      institution: item.institution,
+      specialization: item.specialization ?? undefined,
+      period: item.period,
+    })),
+    languages: doc.languages.map((item) => ({ name: item.name, level: item.level })),
+  };
+});

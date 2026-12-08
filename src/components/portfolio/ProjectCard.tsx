@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { ProjectType } from "@/types/project";
+import type { ProjectType } from "@/types/content";
 import GithubIcon from "./icons/GithubIcon";
 import WebIcon from "./icons/WebIcon";
 
@@ -22,8 +22,10 @@ const ProjectCard: React.FC<{project: ProjectType}> = ({project}) => {
   return (
     <div onMouseLeave={() => {setIsExpanded(false)}} className={'card'}>
       <div className={'card__image'}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- screenshots move to next/image together with upload storage in stage 4 */}
-        <img src={project.screenshotUrl} alt={`${project.name} screenshot`}/>
+        {project.screenshotUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- screenshots move to next/image together with upload storage in stage 4
+          <img src={project.screenshotUrl} alt={`${project.name} screenshot`}/>
+        )}
       </div>
       <div className={'card__content'}>
         <div className={'card__name'}>{project.name}</div>

@@ -1,39 +1,39 @@
-import MailIcon from "./icons/MailIcon";
-import PhoneIcon from "./icons/PhoneIcon";
-import LinkedInIcon from "./icons/LinkedInIcon";
-import GitHubIcon from "./icons/GitHubIcon";
-import TelegramIcon from "./icons/TelegramIcon";
-import WebSiteIcon from "./icons/WebSiteIcon";
+import type { Contacts as ContactsData } from '@/types/content';
+import MailIcon from './icons/MailIcon';
+import PhoneIcon from './icons/PhoneIcon';
+import LinkedInIcon from './icons/LinkedInIcon';
+import GitHubIcon from './icons/GitHubIcon';
+import TelegramIcon from './icons/TelegramIcon';
+import WebSiteIcon from './icons/WebSiteIcon';
 
-const Contacts = () => {
+const Contacts = ({ contacts }: { contacts: ContactsData }) => {
   return (
     <div className="info-block" id="contacts">
       <div className="contacts-content">
         <div>
-          <MailIcon/>
-          serhiidenysiuk22@gmail.com
+          <MailIcon />
+          {contacts.email}
         </div>
         <div>
-          <PhoneIcon/>
-          +380680030332
+          <PhoneIcon />
+          {contacts.phone}
         </div>
         <div>
-          <TelegramIcon/>
-          @green_201
+          <TelegramIcon />@{contacts.telegram}
         </div>
       </div>
       <div className="contacts-content">
         <div>
-          <LinkedInIcon/>
-          <a href="https://www.linkedin.com/in/serhii-denysiuk-5554a9224/">https://www.linkedin.com/in/serhii-denysiuk-5554a9224/</a>
+          <LinkedInIcon />
+          <a href={contacts.linkedin}>{contacts.linkedin}</a>
         </div>
         <div>
-          <GitHubIcon/>
-          <a href="https://github.com/SerhiiDenysiuk23">https://github.com/SerhiiDenysiuk23</a>
+          <GitHubIcon />
+          <a href={contacts.github}>{contacts.github}</a>
         </div>
         <div>
-          <WebSiteIcon/>
-          <a href="https://serhiidenysiukportfolio.netlify.app/">https://serhiidenysiukportfolio.netlify.app/</a>
+          <WebSiteIcon />
+          <a href={contacts.website}>{contacts.website}</a>
         </div>
       </div>
     </div>

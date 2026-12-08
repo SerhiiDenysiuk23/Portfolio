@@ -13,15 +13,30 @@ The two pages use separate root layouts (`src/app/(portfolio)` and `src/app/(cv)
 
 ## Development
 
-Requires Node.js 20.9+ (an LTS release, 22 or 24, is recommended).
+Requires Node.js 20.9+ (an LTS release, 22 or 24, is recommended) and MongoDB.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # production build
-npm run lint
+cp .env.example .env.local   # set MONGODB_URI
+npm run seed                 # fill an empty database with the initial content
+npm run dev                  # http://localhost:3000
 ```
+
+Other scripts: `npm run build`, `npm run lint`, `npm run seed -- --reset` (wipes projects and profile, then re-seeds).
+
+`next build` prerenders the pages from the database, so `MONGODB_URI` must be reachable at build time.
 
 ## Data
 
-All content is read through `src/lib/data.ts`. For now it comes from the JSON files in `src/data/`; it will move to a database with an admin panel.
+MongoDB via Mongoose, all reads go through `src/lib/data.ts`.
+
+| Collection | Contents |
+| ---------- | -------- |
+| `projects` | One document per project: dates, links, stack, `showInCv`, `published` |
+| `profiles` | A single document: name, summary, contacts, skill lists, education, languages |
+
+Projects are sorted by `startDate` (newest first); undated projects go last. A project without `endDate` is shown as "present".
+
+Pages are static and regenerated from the database at most once an hour.
+
+The initial content lives in `scripts/seed-data/` and `scripts/seed.ts`.

@@ -1,4 +1,4 @@
-import type { ProjectType } from '@/types/project';
+import type { ProjectType } from '@/types/content';
 import ProjectCard from './ProjectCard';
 
 const Projects = ({ projects }: { projects: ProjectType[] }) => {
@@ -7,7 +7,7 @@ const Projects = ({ projects }: { projects: ProjectType[] }) => {
       <h2>Projects</h2>
       <div className="project-list">
         {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </section>
