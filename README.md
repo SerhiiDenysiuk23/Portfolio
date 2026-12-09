@@ -8,6 +8,7 @@ Personal portfolio site and printable CV, built with Next.js (App Router), TypeS
 | ----- | ----------- |
 | `/`   | Portfolio: about, skills, projects, contacts |
 | `/cv` | One-page CV, styled for printing / saving as PDF |
+| `/cv/print` | Same CV including the phone number, for saving as PDF (admin only) |
 | `/admin` | Content management (GitHub sign-in, single admin) |
 
 Each area has its own root layout (`src/app/(portfolio)`, `(cv)`, `(admin)`), so each loads only its own global stylesheet.
@@ -34,7 +35,8 @@ MongoDB via Mongoose, all reads go through `src/lib/data.ts`.
 | Collection | Contents |
 | ---------- | -------- |
 | `projects` | One document per project: dates, links, stack, `showInCv`, `published` |
-| `profiles` | A single document: name, summary, contacts, skill lists, education, languages |
+| `experiences` | Jobs for the CV: company, role, dates, description, achievement bullets (`**Lead-in:** text`) |
+| `profiles` | A single document: name, summary, contacts, portfolio and CV skills, education, languages |
 
 Projects are sorted by `startDate` (newest first); undated projects go last. A project without `endDate` is shown as "present".
 
@@ -48,7 +50,7 @@ The initial content lives in `scripts/seed-data/` and `scripts/seed.ts`.
 
 Every admin page and server action must call `requireAdmin()` from `src/lib/auth-guard.ts`.
 
-From the admin you can create, edit, hide and delete projects (with screenshot upload) and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
+From the admin you can create, edit, hide and delete projects (with screenshot upload) and experience entries, and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
 
 Uploaded screenshots are served from `/uploads/<key>`. They are stored in Netlify Blobs when running on Netlify, and in `.data/uploads/` (gitignored) locally; force either with `UPLOADS_STORAGE=netlify|local`.
 

@@ -2,31 +2,60 @@ import 'server-only';
 import { cache } from 'react';
 import { connectToDatabase } from '@/lib/db/connect';
 import { ProjectModel, type ProjectDoc } from '@/lib/db/models/Project';
+import { ExperienceModel, type ExperienceDoc } from '@/lib/db/models/Experience';
 import { ProfileModel } from '@/lib/db/models/Profile';
 import { formatDuration } from '@/lib/format';
-import type { Profile, ProjectType } from '@/types/content';
+import type { ExperienceType, Profile, ProjectType } from '@/types/content';
 
 // Single entry point for site content. Returns plain objects (no Mongoose
 // documents / ObjectIds) so results can be passed to client components.
 
-type ProjectRecord = ProjectDoc & { _id: { toString(): string } };
+type WithId<T> = T & { _id: { toString(): string } };
+type ProjectRecord = WithId<ProjectDoc>;
+type ExperienceRecord = WithId<ExperienceDoc>;
 
 function toProjectView(doc: ProjectRecord): ProjectType {
   return {
     id: doc._id.toString(),
     name: doc.name,
     duration: formatDuration(doc.startDate, doc.endDate),
+    year: doc.startDate ? doc.startDate.getUTCFullYear() : undefined,
     githubLink: doc.githubLink ?? undefined,
     deployLink: doc.deployLink ?? undefined,
     description: doc.description,
     screenshotUrl: doc.screenshotUrl ?? undefined,
     stack: doc.stack,
+    cvDescription: doc.cvDescription || doc.description,
+    cvCompact: doc.cvCompact ?? false,
   };
 }
 
-// Newest first; undated projects (missing startDate sorts lowest) go last,
+function toExperienceView(doc: ExperienceRecord): ExperienceType {
+  return {
+    id: doc._id.toString(),
+    company: doc.company,
+    companyNote: doc.companyNote ?? undefined,
+    role: doc.role,
+    employment: doc.employment ?? undefined,
+    duration: formatDuration(doc.startDate, doc.endDate),
+    description: doc.description ?? undefined,
+    bullets: [...doc.bullets],
+  };
+}
+
+// Newest first; undated items (missing startDate sorts lowest) go last,
 // keeping their insertion order.
 export const PROJECT_SORT = { startDate: -1, _id: 1 } as const;
+
+/**
+ * CV convention for jobs: current ones first, then by end date, then by start
+ * date (so a long contract that ended recently ranks above a short older one).
+ */
+export function sortByRecency<T extends { startDate?: Date | null; endDate?: Date | null }>(items: T[]): T[] {
+  const time = (date?: Date | null) => (date ? date.getTime() : -Infinity);
+  const endTime = (item: T) => (item.endDate ? item.endDate.getTime() : item.startDate ? Infinity : -Infinity);
+  return [...items].sort((a, b) => endTime(b) - endTime(a) || time(b.startDate) - time(a.startDate));
+}
 
 export async function getProjects(): Promise<ProjectType[]> {
   await connectToDatabase();
@@ -38,6 +67,12 @@ export async function getCvProjects(): Promise<ProjectType[]> {
   await connectToDatabase();
   const docs = await ProjectModel.find({ published: true, showInCv: true }).sort(PROJECT_SORT).lean<ProjectRecord[]>();
   return docs.map(toProjectView);
+}
+
+export async function getCvExperiences(): Promise<ExperienceType[]> {
+  await connectToDatabase();
+  const docs = await ExperienceModel.find({ showInCv: true }).lean<ExperienceRecord[]>();
+  return sortByRecency(docs).map(toExperienceView);
 }
 
 /** Cached per request, so layout metadata and the page share one query. */
@@ -57,6 +92,7 @@ export const getProfile = cache(async (): Promise<Profile> => {
     fullName: doc.fullName,
     cvTitle: doc.cvTitle,
     location: doc.location,
+    cvAvailability: doc.cvAvailability ?? undefined,
     cvSummary: doc.cvSummary,
     about: doc.about,
     contacts: {
@@ -70,8 +106,8 @@ export const getProfile = cache(async (): Promise<Profile> => {
     skills: {
       frontend: [...(doc.skills?.frontend ?? [])],
       backend: [...(doc.skills?.backend ?? [])],
-      cv: [...(doc.skills?.cv ?? [])],
     },
+    cvSkills: doc.cvSkills.map((group) => ({ name: group.name, items: [...group.items] })),
     education: doc.education.map((item) => ({
       institution: item.institution,
       specialization: item.specialization ?? undefined,
@@ -85,14 +121,16 @@ export interface ContentStats {
   projects: number;
   published: number;
   inCv: number;
+  experiences: number;
 }
 
 export async function getContentStats(): Promise<ContentStats> {
   await connectToDatabase();
-  const [projects, published, inCv] = await Promise.all([
+  const [projects, published, inCv, experiences] = await Promise.all([
     ProjectModel.countDocuments(),
     ProjectModel.countDocuments({ published: true }),
     ProjectModel.countDocuments({ published: true, showInCv: true }),
+    ExperienceModel.countDocuments({ showInCv: true }),
   ]);
-  return { projects, published, inCv };
+  return { projects, published, inCv, experiences };
 }

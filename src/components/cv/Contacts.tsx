@@ -6,7 +6,11 @@ import GitHubIcon from './icons/GitHubIcon';
 import TelegramIcon from './icons/TelegramIcon';
 import WebSiteIcon from './icons/WebSiteIcon';
 
-const Contacts = ({ contacts }: { contacts: ContactsData }) => {
+/**
+ * `showPhone` is only true on the admin-only print page: the phone number must
+ * not be in the public page's HTML at all (hiding it with CSS wouldn't be enough).
+ */
+const Contacts = ({ contacts, showPhone }: { contacts: ContactsData; showPhone: boolean }) => {
   return (
     <div className="info-block" id="contacts">
       <div className="contacts-content">
@@ -14,10 +18,12 @@ const Contacts = ({ contacts }: { contacts: ContactsData }) => {
           <MailIcon />
           {contacts.email}
         </div>
-        <div>
-          <PhoneIcon />
-          {contacts.phone}
-        </div>
+        {showPhone && (
+          <div>
+            <PhoneIcon />
+            {contacts.phone}
+          </div>
+        )}
         <div>
           <TelegramIcon />@{contacts.telegram}
         </div>

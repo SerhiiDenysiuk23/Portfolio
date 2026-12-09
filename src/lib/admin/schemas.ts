@@ -35,6 +35,8 @@ export interface ProjectFormValues {
   stack: string;
   published: boolean;
   showInCv: boolean;
+  cvDescription: string;
+  cvCompact: boolean;
   screenshotUrl?: string;
 }
 
@@ -48,6 +50,8 @@ export const emptyProjectFormValues: ProjectFormValues = {
   stack: '',
   published: true,
   showInCv: false,
+  cvDescription: '',
+  cvCompact: false,
 };
 
 export function readProjectForm(fd: FormData): ProjectFormValues {
@@ -61,9 +65,17 @@ export function readProjectForm(fd: FormData): ProjectFormValues {
     stack: text(fd, 'stack'),
     published: checked(fd, 'published'),
     showInCv: checked(fd, 'showInCv'),
+    cvDescription: text(fd, 'cvDescription'),
+    cvCompact: checked(fd, 'cvCompact'),
     screenshotUrl: text(fd, 'currentScreenshotUrl') || undefined,
   };
 }
+
+const dateRangeIsValid = (item: { startDate?: string; endDate?: string }) =>
+  !item.endDate || (item.startDate !== undefined && item.endDate >= item.startDate);
+const dateRangeError = { path: ['endDate'], message: 'Needs a start date and must not be before it' };
+const optionalText = (max: number) =>
+  z.preprocess(emptyToUndefined, z.string().trim().max(max, `At most ${max} characters`).optional());
 
 export const projectSchema = z
   .object({
@@ -76,11 +88,65 @@ export const projectSchema = z
     stack: z.string().transform(splitList(/[,\n]/)),
     published: z.boolean(),
     showInCv: z.boolean(),
+    cvDescription: optionalText(500),
+    cvCompact: z.boolean(),
   })
-  .refine((project) => !project.endDate || (project.startDate && project.endDate >= project.startDate), {
-    path: ['endDate'],
-    message: 'Needs a start date and must not be before it',
-  });
+  .refine(dateRangeIsValid, dateRangeError);
+
+/* ---------- Experience ---------- */
+
+export interface ExperienceFormValues {
+  company: string;
+  companyNote: string;
+  role: string;
+  employment: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+  /** One bullet per line; "**Lead-in:** text" renders the lead-in in bold. */
+  bullets: string;
+  showInCv: boolean;
+}
+
+export const emptyExperienceFormValues: ExperienceFormValues = {
+  company: '',
+  companyNote: '',
+  role: '',
+  employment: '',
+  startDate: '',
+  endDate: '',
+  description: '',
+  bullets: '',
+  showInCv: true,
+};
+
+export function readExperienceForm(fd: FormData): ExperienceFormValues {
+  return {
+    company: text(fd, 'company'),
+    companyNote: text(fd, 'companyNote'),
+    role: text(fd, 'role'),
+    employment: text(fd, 'employment'),
+    startDate: text(fd, 'startDate'),
+    endDate: text(fd, 'endDate'),
+    description: text(fd, 'description'),
+    bullets: text(fd, 'bullets'),
+    showInCv: checked(fd, 'showInCv'),
+  };
+}
+
+export const experienceSchema = z
+  .object({
+    company: required(100),
+    companyNote: optionalText(100),
+    role: required(100),
+    employment: optionalText(100),
+    startDate: optionalDate,
+    endDate: optionalDate,
+    description: optionalText(1000),
+    bullets: z.string().transform(splitList(/\n/)),
+    showInCv: z.boolean(),
+  })
+  .refine(dateRangeIsValid, dateRangeError);
 
 /* ---------- Profile ---------- */
 
@@ -95,10 +161,17 @@ export interface LanguageFormRow {
   level: string;
 }
 
+export interface CvSkillGroupFormRow {
+  name: string;
+  /** Comma-separated */
+  items: string;
+}
+
 export interface ProfileFormValues {
   fullName: string;
   cvTitle: string;
   location: string;
+  cvAvailability: string;
   cvSummary: string;
   about: string;
   contacts: {
@@ -109,8 +182,9 @@ export interface ProfileFormValues {
     github: string;
     website: string;
   };
-  /** One skill per line */
-  skills: { frontend: string; backend: string; cv: string };
+  /** Portfolio skill tabs, one skill per line */
+  skills: { frontend: string; backend: string };
+  cvSkills: CvSkillGroupFormRow[];
   education: EducationFormRow[];
   languages: LanguageFormRow[];
 }
@@ -129,6 +203,7 @@ export function readProfileForm(fd: FormData): ProfileFormValues {
     fullName: text(fd, 'fullName'),
     cvTitle: text(fd, 'cvTitle'),
     location: text(fd, 'location'),
+    cvAvailability: text(fd, 'cvAvailability'),
     cvSummary: text(fd, 'cvSummary'),
     about: text(fd, 'about'),
     contacts: {
@@ -142,8 +217,8 @@ export function readProfileForm(fd: FormData): ProfileFormValues {
     skills: {
       frontend: text(fd, 'skills.frontend'),
       backend: text(fd, 'skills.backend'),
-      cv: text(fd, 'skills.cv'),
     },
+    cvSkills: readRows(fd, 'cvSkills', ['name', 'items'] as const),
     education: readRows(fd, 'education', ['institution', 'specialization', 'period'] as const),
     languages: readRows(fd, 'languages', ['name', 'level'] as const),
   };
@@ -155,6 +230,7 @@ export const profileSchema = z.object({
   fullName: required(100),
   cvTitle: required(100),
   location: required(100),
+  cvAvailability: optionalText(150),
   cvSummary: required(3000),
   about: required(3000),
   contacts: z.object({
@@ -169,7 +245,17 @@ export const profileSchema = z.object({
     github: z.string().trim().pipe(httpUrl),
     website: z.string().trim().pipe(httpUrl),
   }),
-  skills: z.object({ frontend: skillLines, backend: skillLines, cv: skillLines }),
+  skills: z.object({ frontend: skillLines, backend: skillLines }),
+  cvSkills: z.array(
+    z.object({
+      name: required(50),
+      items: z
+        .string()
+        // commas inside parentheses stay: "Node.js (Express, Socket.IO)" is one item
+        .transform(splitList(/,(?![^()]*\))/))
+        .pipe(z.array(z.string()).min(1, 'Add at least one skill')),
+    }),
+  ),
   education: z.array(
     z.object({
       institution: required(150),
@@ -177,5 +263,5 @@ export const profileSchema = z.object({
       period: required(100),
     }),
   ),
-  languages: z.array(z.object({ name: required(50), level: required(30) })),
+  languages: z.array(z.object({ name: required(50), level: required(100) })),
 });

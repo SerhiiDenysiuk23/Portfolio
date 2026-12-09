@@ -11,7 +11,7 @@ const kronaOne = Krona_One({
 
 export const metadata: Metadata = {
   title: 'Portfolio',
-  description: 'Serhii Denysiuk — full-stack developer portfolio',
+  description: 'Full-stack developer portfolio of Serhii Denysiuk',
   manifest: '/manifest.json',
   icons: { icon: '/favicon.ico', apple: '/logo192.png' },
 };

@@ -1,17 +1,32 @@
-const pad = (n: number) => String(n).padStart(2, '0');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** Dates are stored as UTC midnight, so format in UTC to avoid off-by-one days. */
-export function formatDate(date: Date): string {
-  return `${pad(date.getUTCDate())}.${pad(date.getUTCMonth() + 1)}.${date.getUTCFullYear()}`;
+export function formatMonthYear(date: Date): string {
+  return `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
-/** "01.12.2024 - present", "17.05.2024 - 23.07.2024", or undefined for undated projects. */
+/**
+ * "Jun - Sep 2024", "Jul 2025 - Dec 2026", "Dec 2026 - present",
+ * or undefined for undated items.
+ */
 export function formatDuration(startDate?: Date | null, endDate?: Date | null): string | undefined {
   if (!startDate) return undefined;
-  return `${formatDate(startDate)} - ${endDate ? formatDate(endDate) : 'present'}`;
+  if (!endDate) return `${formatMonthYear(startDate)} - present`;
+
+  const sameYear = startDate.getUTCFullYear() === endDate.getUTCFullYear();
+  const sameMonth = sameYear && startDate.getUTCMonth() === endDate.getUTCMonth();
+  if (sameMonth) return formatMonthYear(startDate);
+  if (sameYear) return `${MONTHS[startDate.getUTCMonth()]} - ${formatMonthYear(endDate)}`;
+  return `${formatMonthYear(startDate)} - ${formatMonthYear(endDate)}`;
 }
 
 /** "https://www.linkedin.com/in/name/" -> "linkedin.com/in/name" */
 export function displayUrl(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+}
+
+/** "**Lead-in:** rest" -> { lead: "Lead-in:", text: "rest" }; plain text -> { text }. */
+export function splitBullet(bullet: string): { lead?: string; text: string } {
+  const match = /^\*\*([\s\S]+?)\*\*\s*([\s\S]*)$/.exec(bullet);
+  return match ? { lead: match[1], text: match[2] } : { text: bullet };
 }

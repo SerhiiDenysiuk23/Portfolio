@@ -1,34 +1,32 @@
 /**
- * Fills the database with the initial content (former JSON files + texts that
- * were hardcoded in components).
+ * Fills the database with the initial content.
  *
  *   npm run seed            # only runs on an empty database
- *   npm run seed -- --reset # wipes projects + profile first
+ *   npm run seed -- --reset # wipes projects, experience and profile first
  *
  * Reads MONGODB_URI from .env.local / .env (same files Next.js uses).
  */
 import { loadEnvConfig } from '@next/env';
 import mongoose from 'mongoose';
 import { ProjectModel } from '../src/lib/db/models/Project';
+import { ExperienceModel } from '../src/lib/db/models/Experience';
 import { ProfileModel } from '../src/lib/db/models/Profile';
 import projectList from './seed-data/project-list.json';
+import experienceList from './seed-data/experiences.json';
 import frontendSkills from './seed-data/fe-skills.json';
 import backendSkills from './seed-data/be-skills.json';
-import cvSkills from './seed-data/cv-skills.json';
 
 loadEnvConfig(process.cwd());
 
-// Projects that were picked for the CV (previously hardcoded in the CV component).
-const CV_PROJECT_NAMES = ['Cardmates', 'Gladiators', 'Tech Store', 'Re-Tech', 'e-orenda', 'Money Manager'];
-
 const profile = {
   fullName: 'Serhii Denysiuk',
-  cvTitle: 'FRONT-END DEVELOPER',
+  cvTitle: 'Full-Stack Developer (React / TypeScript)',
   location: 'Zhytomyr, Ukraine',
+  cvAvailability: 'Open to remote work or an office job in Zhytomyr',
   cvSummary:
-    'I have over 3 years experience in web application development, specializing in front-end with React and TypeScript, and back-end with ASP.Net and Next.Js. My skills include working with SQL and noSQL databases and creating responsive interfaces using SCSS. I am ready for new challenges and eager to learn modern technologies.',
+    "Full-stack developer with 3+ years of experience, strongest in React and TypeScript and comfortable on the server with Node.js and .NET. I spent a year and a half on Yembo, an AI platform for moving companies and property insurers, building features end to end, from React UIs to the APIs behind them, plus a shared component library. There I led development of the moving-claims features and their partner integration. I've also built the backend of a mobile game in ASP.NET Core.",
   about:
-    "my name is Serhii, and I'm a full-stack developer from Zhytomyr, Ukraine. My calling is to create magic through code. My experience in development, especially in teamwork, allows me to collaborate effectively and enhance projects alongside other professionals. I'm always ready for new challenges and opportunities in the world of software development!",
+    "my name is Serhii, and I'm a full-stack developer from Zhytomyr, Ukraine. I mostly work with React and TypeScript, and I'm just as comfortable on the server side with Node.js or .NET. I like taking a feature from idea to production and working closely with the people around me.",
   contacts: {
     email: 'serhiidenysiuk22@gmail.com',
     phone: '+380680030332',
@@ -37,14 +35,31 @@ const profile = {
     github: 'https://github.com/SerhiiDenysiuk23',
     website: 'https://serhiidenysiukportfolio.netlify.app/',
   },
-  skills: { frontend: frontendSkills, backend: backendSkills, cv: cvSkills },
+  skills: { frontend: frontendSkills, backend: backendSkills },
+  cvSkills: [
+    {
+      name: 'Frontend',
+      items: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Redux Toolkit', 'React Router', 'SCSS', 'Storybook'],
+    },
+    {
+      name: 'Backend',
+      items: ['Next.js (App Router, Server Actions, Auth.js)', 'Node.js (Express, Socket.IO)', 'C#/.NET (ASP.NET Core, EF Core, MediatR, SignalR, Hangfire)', 'PHP 8 (REST APIs)'],
+    },
+    { name: 'Databases', items: ['MongoDB (Atlas Triggers)', 'MySQL', 'MS SQL'] },
+    { name: 'DevOps', items: ['Docker', 'Kubernetes', 'AWS (SQS, S3)', 'GitHub Actions', 'CircleCI'] },
+    { name: 'AI tools', items: ['Claude Code', 'GitHub Copilot', 'Antigravity'] },
+  ],
   education: [
-    { institution: 'Zhytomyr State Technical University', specialization: 'Computer science', period: 'Sep 2020 - Present' },
-    { institution: 'Sana Commerce Software Development Courses', period: 'Feb 2022 - Oct 2022 & Feb 2023 - Oct 2023' },
+    {
+      institution: 'Zhytomyr Polytechnic State University',
+      specialization: "Bachelor's in Computer Science",
+      period: '2020 - 2025',
+    },
+    { institution: 'Sana Commerce Software Development Courses', period: '2022 & 2023' },
   ],
   languages: [
-    { name: 'Ukrainian', level: 'C2' },
-    { name: 'English', level: 'B1+' },
+    { name: 'Ukrainian', level: 'native' },
+    { name: 'English', level: 'B1, comfortable reading and writing technical English' },
   ],
 };
 
@@ -78,34 +93,33 @@ async function main() {
   await mongoose.connect(uri);
   console.log(`Connected to ${mongoose.connection.host}/${mongoose.connection.name}`);
 
-  const [projectCount, profileCount] = await Promise.all([
+  const [projectCount, experienceCount, profileCount] = await Promise.all([
     ProjectModel.countDocuments(),
+    ExperienceModel.countDocuments(),
     ProfileModel.countDocuments(),
   ]);
-  if ((projectCount || profileCount) && !reset) {
+  if ((projectCount || experienceCount || profileCount) && !reset) {
     throw new Error(
-      `Database is not empty (${projectCount} projects, ${profileCount} profiles). ` +
+      `Database is not empty (${projectCount} projects, ${experienceCount} experience entries, ${profileCount} profiles). ` +
         'Re-run with --reset to wipe and re-seed.',
     );
   }
   if (reset) {
-    await Promise.all([ProjectModel.deleteMany({}), ProfileModel.deleteMany({})]);
-    console.log('Wiped existing projects and profile');
+    await Promise.all([ProjectModel.deleteMany({}), ExperienceModel.deleteMany({}), ProfileModel.deleteMany({})]);
+    console.log('Wiped existing projects, experience and profile');
   }
 
-  const projects = projectList.map(({ duration, ...project }) => ({
-    ...project,
-    ...parseDuration(duration),
-    showInCv: CV_PROJECT_NAMES.includes(project.name),
-  }));
+  const projects = projectList.map(({ duration, ...project }) => ({ ...project, ...parseDuration(duration) }));
+  const experiences = experienceList.map(({ duration, ...experience }) => ({ ...experience, ...parseDuration(duration) }));
 
-  // ordered insert keeps ObjectIds increasing in file order (used as a sort tie-breaker)
+  // Ordered inserts keep ObjectIds increasing in file order (used as a sort tie-breaker).
   await ProjectModel.insertMany(projects, { ordered: true });
+  await ExperienceModel.insertMany(experiences, { ordered: true });
   await ProfileModel.create(profile);
-  await ProjectModel.syncIndexes();
-  await ProfileModel.syncIndexes();
+  await Promise.all([ProjectModel.syncIndexes(), ExperienceModel.syncIndexes(), ProfileModel.syncIndexes()]);
 
-  console.log(`Seeded ${projects.length} projects (${projects.filter((p) => p.showInCv).length} in CV) and the profile`);
+  const inCv = projects.filter((project) => 'showInCv' in project && project.showInCv).length;
+  console.log(`Seeded ${projects.length} projects (${inCv} in CV), ${experiences.length} experience entries and the profile`);
 }
 
 main()

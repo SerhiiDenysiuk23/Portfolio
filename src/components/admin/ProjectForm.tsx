@@ -71,8 +71,22 @@ export default function ProjectForm({ action, initialValues }: { action: Action;
 
       <div className="form__checkboxes">
         <Checkbox label="Published on the site" name="published" defaultChecked={values.published} />
-        <Checkbox label="Show in CV" name="showInCv" defaultChecked={values.showInCv} />
       </div>
+
+      <fieldset className="form__group">
+        <legend>CV</legend>
+        <div className="form__checkboxes">
+          <Checkbox label="Show in CV" name="showInCv" defaultChecked={values.showInCv} />
+          <Checkbox label="Compact (one line under “Earlier”)" name="cvCompact" defaultChecked={values.cvCompact} />
+        </div>
+        <Field
+          label="CV description"
+          error={errors.cvDescription}
+          hint="Shorter text for the CV; empty = use the description above. For compact entries a few words, e.g. “freelance redesign”."
+        >
+          <textarea name="cvDescription" defaultValue={values.cvDescription} rows={3} maxLength={500} />
+        </Field>
+      </fieldset>
 
       <div className="form__actions">
         <button type="submit" className="button button--primary" disabled={pending}>

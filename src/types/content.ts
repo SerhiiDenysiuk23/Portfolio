@@ -3,18 +3,40 @@
 export interface ProjectType {
   id: string;
   name: string;
-  /** Pre-formatted, e.g. "01.12.2024 - present". */
+  /** Pre-formatted, e.g. "Jun - Sep 2024". */
   duration?: string;
+  /** Start year, used in the CV's compact "Earlier" line. */
+  year?: number;
   githubLink?: string;
   deployLink?: string;
   description: string;
   screenshotUrl?: string;
   stack: string[];
+  /** CV text (falls back to `description`). */
+  cvDescription: string;
+  cvCompact: boolean;
+}
+
+export interface ExperienceType {
+  id: string;
+  company: string;
+  companyNote?: string;
+  role: string;
+  employment?: string;
+  /** Pre-formatted, e.g. "Jul 2025 - Dec 2026". */
+  duration?: string;
+  description?: string;
+  bullets: string[];
 }
 
 export interface SkillGroups {
   frontend: string[];
   backend: string[];
+}
+
+export interface CvSkillGroup {
+  name: string;
+  items: string[];
 }
 
 export interface Contacts {
@@ -42,10 +64,12 @@ export interface Profile {
   fullName: string;
   cvTitle: string;
   location: string;
+  cvAvailability?: string;
   cvSummary: string;
   about: string;
   contacts: Contacts;
-  skills: SkillGroups & { cv: string[] };
+  skills: SkillGroups;
+  cvSkills: CvSkillGroup[];
   education: EducationItem[];
   languages: LanguageItem[];
 }

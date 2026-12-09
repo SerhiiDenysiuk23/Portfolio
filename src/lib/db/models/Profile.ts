@@ -1,11 +1,11 @@
 import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { stringList } from './shared';
 
-// Single document holding everything about the person that isn't a project.
-// Small, bounded lists (skills, education, languages) are embedded, since they
-// are always read together with the profile.
+// Single document holding everything about the person that isn't a project
+// or a job. Small, bounded lists are embedded, since they are always read
+// together with the profile.
 
 const requiredString = { type: String, required: true, trim: true } as const;
-const stringList = { type: [{ type: String, trim: true }], default: [] };
 
 const profileSchema = new Schema(
   {
@@ -13,6 +13,8 @@ const profileSchema = new Schema(
     fullName: requiredString,
     cvTitle: requiredString,
     location: requiredString,
+    /** e.g. "Open to remote roles or an office in Zhytomyr" */
+    cvAvailability: { type: String, trim: true },
     cvSummary: requiredString,
     about: requiredString,
     contacts: {
@@ -23,11 +25,13 @@ const profileSchema = new Schema(
       github: requiredString,
       website: requiredString,
     },
+    /** Portfolio page skill tabs. */
     skills: {
       frontend: stringList,
       backend: stringList,
-      cv: stringList,
     },
+    /** CV skills, grouped: "Frontend: React, TypeScript, ..." */
+    cvSkills: [{ _id: false, name: requiredString, items: stringList }],
     education: [
       {
         _id: false,

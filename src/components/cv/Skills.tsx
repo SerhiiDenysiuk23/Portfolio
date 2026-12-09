@@ -1,22 +1,16 @@
-import { splitIntoColumns } from '@/lib/columns';
+import type { CvSkillGroup } from '@/types/content';
 
-const COLUMN_COUNT = 4;
-
-const Skills = ({ skills }: { skills: string[] }) => {
-  const columns = splitIntoColumns(skills, COLUMN_COUNT);
-
+const Skills = ({ groups }: { groups: CvSkillGroup[] }) => {
   return (
     <div className="info-block" id="skills">
       <h3>Skills</h3>
-      <div className="skills-table">
-        {columns.map((column, columnIndex) => (
-          <div key={columnIndex} className="column">
-            {column.map((skill) => (
-              <div key={skill}>{skill}</div>
-            ))}
-          </div>
+      <ul className="skill-groups">
+        {groups.map((group) => (
+          <li key={group.name}>
+            <b>{group.name}:</b> {group.items.join(', ')}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

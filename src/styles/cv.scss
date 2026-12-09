@@ -74,14 +74,56 @@ svg {
   margin: 15px 0;
 }
 
-table {
-  width: 100%;
-  /*margin: 10px 0;*/
+/* dates / employment type next to titles */
+.item-meta {
+  font-weight: normal;
+  opacity: .6;
 }
 
-td {
-  height: 1.5em;
+/* ---------- skills ---------- */
+
+.skill-groups {
+  list-style: none;
+  margin-top: .5em;
+
+  li {
+    margin: .15em 0;
+  }
 }
+
+/* ---------- experience ---------- */
+
+.experience {
+  margin-top: 10px;
+}
+
+.experience-header {
+  font-size: 11px;
+}
+
+.experience-company,
+.experience-role {
+  font-weight: bold;
+}
+
+.experience-note {
+  opacity: .7;
+}
+
+.experience-description {
+  margin: .2em 0;
+  font-style: italic;
+}
+
+.experience-bullets {
+  margin-left: 1rem;
+
+  li {
+    margin: .2em 0;
+  }
+}
+
+/* ---------- projects ---------- */
 
 #projects * {
   line-height: 1.7em;
@@ -92,12 +134,9 @@ td {
   margin-top: 10px;
 }
 
-.project-from {
-  font-weight: bold;
-}
-
-.project-info {
-  margin-left: 1rem;
+.projects-earlier,
+.projects-more {
+  margin-top: 10px;
 }
 
 #education {
@@ -128,22 +167,26 @@ td {
   margin-right: 2em;
 }
 
-.skills-table {
-  display: flex;
-  padding-top: 1em;
-  //padding: 50px 0;
-  gap: 1em;
-  justify-content: space-between;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  //gap: 20px;
-}
-
 @media print {
   #contacts {
     background: rgba(0, 0, 0, 0.4);
+    // print the dark contacts bar even when "Background graphics" is off
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  // Keep headings with their content and avoid splitting entries across pages.
+  h3,
+  .experience-header,
+  .item-meta,
+  .experience-description,
+  .project-title {
+    break-after: avoid;
+  }
+
+  li,
+  .project,
+  .education-item {
+    break-inside: avoid;
   }
 }

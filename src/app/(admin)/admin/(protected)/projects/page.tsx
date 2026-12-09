@@ -37,7 +37,7 @@ export default async function AdminProjectsPage() {
               <td>
                 <Link href={`/admin/projects/${project.id}`}>{project.name}</Link>
               </td>
-              <td className="muted">{project.duration ?? '—'}</td>
+              <td className="muted">{project.duration ?? '-'}</td>
               <td>
                 <form action={setProjectFlag.bind(null, project.id, 'published', !project.published)}>
                   <button type="submit" className={`toggle${project.published ? ' toggle--on' : ''}`}>

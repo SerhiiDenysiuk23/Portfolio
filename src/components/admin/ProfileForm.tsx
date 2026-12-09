@@ -34,8 +34,11 @@ export default function ProfileForm({ action, initialValues }: { action: Action;
 
       <fieldset className="form__group">
         <legend>CV</legend>
-        <Field label="Title" error={errors.cvTitle} hint="Shown under your name, e.g. FRONT-END DEVELOPER">
+        <Field label="Title" error={errors.cvTitle} hint="Shown under your name, e.g. Full-Stack Developer">
           <input name="cvTitle" defaultValue={values.cvTitle} required />
+        </Field>
+        <Field label="Availability" error={errors.cvAvailability} hint="Shown next to the location; optional">
+          <input name="cvAvailability" defaultValue={values.cvAvailability} maxLength={150} />
         </Field>
         <Field label="Summary" error={errors.cvSummary} hint="Line breaks are kept">
           <textarea name="cvSummary" defaultValue={values.cvSummary} rows={5} required />
@@ -69,17 +72,34 @@ export default function ProfileForm({ action, initialValues }: { action: Action;
       </fieldset>
 
       <fieldset className="form__group">
-        <legend>Skills</legend>
-        <p className="muted">One skill per line, in display order.</p>
+        <legend>CV skills</legend>
+        <p className="muted">Each group is one line in the CV, e.g. “Frontend: React, TypeScript, …”.</p>
+        <RowList
+          rows={values.cvSkills}
+          empty={{ name: '', items: '' }}
+          addLabel="Add skill group"
+          render={(row, index) => (
+            <>
+              <Field label="Group" error={errors[`cvSkills.${index}.name`]}>
+                <input name="cvSkills.name" defaultValue={row.name} placeholder="Frontend" />
+              </Field>
+              <Field label="Skills (comma-separated)" error={errors[`cvSkills.${index}.items`]}>
+                <input name="cvSkills.items" defaultValue={row.items} placeholder="React, TypeScript" />
+              </Field>
+            </>
+          )}
+        />
+      </fieldset>
+
+      <fieldset className="form__group">
+        <legend>Portfolio skills</legend>
+        <p className="muted">The FRONT-END / BACK-END tabs on the main page. One skill per line, in display order.</p>
         <div className="form__row">
-          <Field label="Portfolio: front-end" error={errors['skills.frontend']}>
+          <Field label="Front-end" error={errors['skills.frontend']}>
             <textarea name="skills.frontend" defaultValue={values.skills.frontend} rows={12} />
           </Field>
-          <Field label="Portfolio: back-end" error={errors['skills.backend']}>
+          <Field label="Back-end" error={errors['skills.backend']}>
             <textarea name="skills.backend" defaultValue={values.skills.backend} rows={12} />
-          </Field>
-          <Field label="CV" error={errors['skills.cv']}>
-            <textarea name="skills.cv" defaultValue={values.skills.cv} rows={12} />
           </Field>
         </div>
       </fieldset>

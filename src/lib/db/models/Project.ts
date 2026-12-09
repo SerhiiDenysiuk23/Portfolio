@@ -1,34 +1,22 @@
 import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
-
-const URL_PATTERN = /^https?:\/\/\S+$/;
-const urlField = {
-  type: String,
-  trim: true,
-  match: [URL_PATTERN, '{PATH} must be an http(s) URL'] as [RegExp, string],
-};
+import { dateRangeFields, stringList, urlField } from './shared';
 
 const projectSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
+    /** Shown on the portfolio cards. */
     description: { type: String, required: true, trim: true },
-    // No startDate = undated (older projects). startDate without endDate = ongoing ("present").
-    startDate: { type: Date },
-    endDate: {
-      type: Date,
-      validate: {
-        validator(this: { startDate?: Date }, endDate?: Date) {
-          if (!endDate) return true;
-          return !!this.startDate && endDate >= this.startDate;
-        },
-        message: 'endDate requires a startDate and must not be before it',
-      },
-    },
+    ...dateRangeFields,
     githubLink: urlField,
     deployLink: urlField,
     // Absolute URL or a path under /public, e.g. /media/screenshots/x.png
     screenshotUrl: { type: String, trim: true },
-    stack: { type: [{ type: String, trim: true }], default: [] },
+    stack: stringList,
     showInCv: { type: Boolean, default: false },
+    /** Shorter text for the CV; falls back to `description`. */
+    cvDescription: { type: String, trim: true },
+    /** Listed in one "Earlier" line in the CV instead of a full entry. */
+    cvCompact: { type: Boolean, default: false },
     published: { type: Boolean, default: true },
   },
   { timestamps: true },

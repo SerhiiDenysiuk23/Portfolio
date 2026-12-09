@@ -21,7 +21,12 @@ export async function updateProfile(prev: ProfileFormState, formData: FormData):
   }
 
   await connectToDatabase();
-  const result = await ProfileModel.updateOne({ key: 'main' }, { $set: parsed.data }, { runValidators: true });
+  // `$set` ignores undefined values, so a cleared optional field must be unset explicitly.
+  const { cvAvailability, ...rest } = parsed.data;
+  const update = cvAvailability
+    ? { $set: { ...rest, cvAvailability } }
+    : { $set: rest, $unset: { cvAvailability: 1 as const } };
+  const result = await ProfileModel.updateOne({ key: 'main' }, update, { runValidators: true });
   if (result.matchedCount === 0) {
     return { attempt, values, error: 'Profile not found in the database. Run `npm run seed` first.' };
   }

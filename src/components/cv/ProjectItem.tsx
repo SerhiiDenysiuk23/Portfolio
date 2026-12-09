@@ -1,33 +1,25 @@
 import type { ProjectType } from '@/types/content';
+import { displayUrl } from '@/lib/format';
 
 const ProjectItem = ({ project }: { project: ProjectType }) => {
+  const links = [project.deployLink, project.githubLink].filter((link): link is string => Boolean(link));
+
   return (
     <div className="project">
-      <div className="project-title">{project.name}</div>
-      {project.duration && (
-        <div>
-          <b>Duration:</b> {project.duration}
-        </div>
-      )}
-      {project.githubLink && (
-        <div className="project-github-link">
-          <b>GitHub Link:</b> <a href={project.githubLink}>{project.githubLink}</a>
-        </div>
-      )}
-      {project.deployLink && (
-        <div className="project-github-link">
-          <b>Deploy Link:</b> <a href={project.deployLink}>{project.deployLink}</a>
-        </div>
-      )}
-
-      <ul className="project-info">
-        <li>
-          <b>Description:</b> {project.description}
-        </li>
-        <li>
-          <b>Stack:</b> {project.stack.join(', ')}
-        </li>
-      </ul>
+      <div className="project-title">
+        {project.name}
+        {project.duration && <span className="item-meta"> · {project.duration}</span>}
+      </div>
+      <div className="project-description">{project.cvDescription}</div>
+      <div className="project-details">
+        <b>Stack:</b> {project.stack.join(', ')}
+        {links.map((link) => (
+          <span key={link}>
+            {' · '}
+            <a href={link}>{displayUrl(link)}</a>
+          </span>
+        ))}
+      </div>
     </div>
   );
 };
