@@ -20,11 +20,10 @@ loadEnvConfig(process.cwd());
 
 const profile = {
   fullName: 'Serhii Denysiuk',
-  cvTitle: 'Full-Stack Developer (React / TypeScript)',
+  cvTitle: 'Full-Stack Developer',
   location: 'Zhytomyr, Ukraine',
-  cvAvailability: 'Open to remote work or an office job in Zhytomyr',
   cvSummary:
-    "Full-stack developer with 3+ years of experience, strongest in React and TypeScript and comfortable on the server with Node.js and .NET. I spent a year and a half on Yembo, an AI platform for moving companies and property insurers, building features end to end, from React UIs to the APIs behind them, plus a shared component library. There I led development of the moving-claims features and their partner integration. I've also built the backend of a mobile game in ASP.NET Core.",
+    "I have 3+ years of experience building web applications, mainly with React and TypeScript on the front end and Node.js, PHP and .NET on the back end. For a year and a half I worked on the products of Yembo, an AI software company, where I became the go-to developer for moving claims and their integration with a partner's system. I'm at my best on complex interfaces and real-time features, and I care about clean, maintainable code that the rest of the team can easily build on.",
   about:
     "my name is Serhii, and I'm a full-stack developer from Zhytomyr, Ukraine. I mostly work with React and TypeScript, and I'm just as comfortable on the server side with Node.js or .NET. I like taking a feature from idea to production and working closely with the people around me.",
   contacts: {
@@ -45,7 +44,7 @@ const profile = {
       name: 'Backend',
       items: ['Next.js (App Router, Server Actions, Auth.js)', 'Node.js (Express, Socket.IO)', 'C#/.NET (ASP.NET Core, EF Core, MediatR, SignalR, Hangfire)', 'PHP 8 (REST APIs)'],
     },
-    { name: 'Databases', items: ['MongoDB (Atlas Triggers)', 'MySQL', 'MS SQL'] },
+    { name: 'Databases', items: ['MongoDB', 'MySQL', 'MS SQL'] },
     { name: 'DevOps', items: ['Docker', 'Kubernetes', 'AWS (SQS, S3)', 'GitHub Actions', 'CircleCI'] },
     { name: 'AI tools', items: ['Claude Code', 'GitHub Copilot', 'Antigravity'] },
   ],
@@ -59,7 +58,7 @@ const profile = {
   ],
   languages: [
     { name: 'Ukrainian', level: 'native' },
-    { name: 'English', level: 'B1, comfortable reading and writing technical English' },
+    { name: 'English', level: 'B1' },
   ],
 };
 

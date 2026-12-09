@@ -27,6 +27,7 @@ export interface ExperienceType {
   duration?: string;
   description?: string;
   bullets: string[];
+  stack: string[];
 }
 
 export interface SkillGroups {

@@ -40,6 +40,7 @@ function toExperienceView(doc: ExperienceRecord): ExperienceType {
     duration: formatDuration(doc.startDate, doc.endDate),
     description: doc.description ?? undefined,
     bullets: [...doc.bullets],
+    stack: [...(doc.stack ?? [])],
   };
 }
 

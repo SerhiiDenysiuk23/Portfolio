@@ -63,6 +63,10 @@ export default function ExperienceForm({
         <textarea name="bullets" defaultValue={values.bullets} rows={12} />
       </Field>
 
+      <Field label="Stack" error={errors.stack} hint="Comma-separated, shown as one line under the achievements">
+        <input name="stack" defaultValue={values.stack} maxLength={500} />
+      </Field>
+
       <div className="form__checkboxes">
         <Checkbox label="Show in CV" name="showInCv" defaultChecked={values.showInCv} />
       </div>

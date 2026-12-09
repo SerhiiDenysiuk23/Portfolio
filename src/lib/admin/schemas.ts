@@ -11,6 +11,9 @@ const required = (max: number) => z.string().trim().min(1, 'Required').max(max, 
 const httpUrl = z.url({ protocol: /^https?$/, error: 'Must be an http(s) URL' });
 const optionalUrl = z.preprocess(emptyToUndefined, httpUrl.optional());
 const optionalDate = z.preprocess(emptyToUndefined, z.iso.date({ error: 'Invalid date' }).optional());
+/** Splits "AWS (SQS, S3), Docker" into two items, not three. */
+const COMMA_OUTSIDE_PARENS = /,(?![^()]*\))/;
+
 const splitList = (separator: RegExp) => (value: string) =>
   value
     .split(separator)
@@ -105,6 +108,8 @@ export interface ExperienceFormValues {
   description: string;
   /** One bullet per line; "**Lead-in:** text" renders the lead-in in bold. */
   bullets: string;
+  /** Comma-separated; commas inside parentheses do not split. */
+  stack: string;
   showInCv: boolean;
 }
 
@@ -117,6 +122,7 @@ export const emptyExperienceFormValues: ExperienceFormValues = {
   endDate: '',
   description: '',
   bullets: '',
+  stack: '',
   showInCv: true,
 };
 
@@ -130,6 +136,7 @@ export function readExperienceForm(fd: FormData): ExperienceFormValues {
     endDate: text(fd, 'endDate'),
     description: text(fd, 'description'),
     bullets: text(fd, 'bullets'),
+    stack: text(fd, 'stack'),
     showInCv: checked(fd, 'showInCv'),
   };
 }
@@ -144,6 +151,7 @@ export const experienceSchema = z
     endDate: optionalDate,
     description: optionalText(1000),
     bullets: z.string().transform(splitList(/\n/)),
+    stack: z.string().max(500, 'At most 500 characters').transform(splitList(COMMA_OUTSIDE_PARENS)),
     showInCv: z.boolean(),
   })
   .refine(dateRangeIsValid, dateRangeError);
@@ -252,7 +260,7 @@ export const profileSchema = z.object({
       items: z
         .string()
         // commas inside parentheses stay: "Node.js (Express, Socket.IO)" is one item
-        .transform(splitList(/,(?![^()]*\))/))
+        .transform(splitList(COMMA_OUTSIDE_PARENS))
         .pipe(z.array(z.string()).min(1, 'Add at least one skill')),
     }),
   ),

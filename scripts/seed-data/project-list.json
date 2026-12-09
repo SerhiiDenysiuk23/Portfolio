@@ -3,7 +3,7 @@
     "name": "Portfolio & CV",
     "duration": "07.12.2026 - present",
     "description": "The site you are looking at: a full-stack Next.js app with MongoDB and an admin panel behind GitHub sign-in, where I manage projects, experience and my CV. Pages are static and rebuild whenever I change something.",
-    "cvDescription": "This site. Next.js 16 and MongoDB, with an admin panel (Auth.js) where I manage projects, experience and this CV. Hosted on Netlify.",
+    "cvDescription": "This site: portfolio and CV pages generated from a database, plus an admin panel behind GitHub sign-in where I edit projects, experience and this CV.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/Portfolio",
     "deployLink": "https://serhiidenysiukportfolio.netlify.app/",
     "stack": ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Auth.js", "Zod", "SCSS", "Netlify"],
@@ -26,7 +26,7 @@
     "name": "Tech Store",
     "duration": "07.06.2024 - 05.09.2024",
     "description": "Online gadget store, built to order as a course project: catalog, product pages, cart, orders, user accounts and an admin panel for products, categories and brands.",
-    "cvDescription": "Full-stack online store with a catalog, cart, orders, JWT authentication and an admin panel.",
+    "cvDescription": "Online store with a catalog, cart, orders, user accounts and an admin panel for products, categories and brands.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/tech-store",
     "stack": ["Next.js", "TypeScript", "Redux Toolkit", "RxJS", "MongoDB", "Mongoose", "JWT", "SCSS"],
     "showInCv": true
@@ -45,7 +45,7 @@
     "name": "e-orenda",
     "duration": "30.04.2024 - 03.02.2025",
     "description": "Team project for tracking rent and utility payments. I built the server-side filters, charts, payment receipts and price lists, and fixed bugs across the app.",
-    "cvDescription": "Team project for tracking rent and utility payments. I built the server-side filters, charts, receipts and price lists.",
+    "cvDescription": "Web app for tracking rent and utility payments, developed in a team. I built the server-side filters, charts, receipts and price lists.",
     "deployLink": "https://www.e-orenda.com/",
     "stack": ["Next.js", "React", "TypeScript", "Ant Design", "Redux Toolkit (RTK Query)", "MongoDB", "NextAuth", "SCSS"],
     "showInCv": true
@@ -54,7 +54,7 @@
     "name": "Money Tracker",
     "duration": "06.03.2023 - 22.09.2023",
     "description": "Mobile-first app for tracking expenses and income, built by a team during the Sana Commerce course. Thanks to CQRS and Event Sourcing, the app can show its state at any point in time. I was mainly responsible for budgets and also worked on categories and the UI.",
-    "cvDescription": "Expense tracker built by a team during the Sana Commerce course, using CQRS and Event Sourcing. I was responsible for the budgets feature.",
+    "cvDescription": "Expense tracker with CQRS and Event Sourcing, a group project from the Sana Commerce course. I was responsible for budgets.",
     "deployLink": "https://money-tracker-production-7a87.up.railway.app/",
     "githubLink": "https://github.com/botanick02/Money-Tracker",
     "screenshotUrl": "/media/screenshots/money-tracker.png",
@@ -64,7 +64,7 @@
   {
     "name": "D&L",
     "duration": "11.08.2023 - 13.10.2023",
-    "description": "Restaurant website where you can browse the menu and order delivery. I built the whole front end from a Figma design, with state managed through useContext and useReducer. The project is on hold at the client's request.",
+    "description": "Restaurant website where you can browse the menu and order delivery. I built the whole front end from a Figma design. The project is on hold at the client's request.",
     "cvDescription": "restaurant ordering site, React/TS",
     "deployLink": "https://deft-zabaione-f4be32.netlify.app/",
     "screenshotUrl": "/media/screenshots/d_and_l.png",
@@ -87,7 +87,7 @@
   {
     "name": "Time Tracker",
     "description": "Time-tracking web app built by a team during the Sana Commerce course. I built the user list with search, sorting, pagination and export to XLSX and PDF.",
-    "cvDescription": "Sana Commerce course team project, 2022",
+    "cvDescription": "course project, React + GraphQL + ASP.NET, 2022",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
     "screenshotUrl": "/media/screenshots/time-tracker.jpg",
     "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"],

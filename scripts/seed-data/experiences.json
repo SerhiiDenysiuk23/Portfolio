@@ -5,16 +5,17 @@
     "role": "Software Developer (Full-Stack)",
     "employment": "Full-time, office · Zhytomyr",
     "duration": "01.07.2025 - 31.12.2026",
-    "description": "Yembo (San Diego, US) makes AI video-survey, inventory and claims software for moving companies and property insurers. I worked on its web apps and the APIs behind them.",
+    "description": "Yembo (San Diego, US) makes AI video-survey, inventory and claims software for moving companies and property insurers.",
     "bullets": [
-      "**Moving claims:** led development of the claims features in the React apps and the MongoDB-backed API: claim pages and statuses, agent assignment with email notifications, claim limits, barcode recognition from photos, configurable Excel reports, and a multilingual app where customers file their claims.",
-      "**Partner integration:** built from scratch a TypeScript (Bun) service that submits claims to a van line partner's claims system through Playwright browser automation. It picks up work from AWS SQS, retries failed submissions and alerts the team when something breaks.",
-      "**Smart Consult & Teleprompter:** built the UI that gives agents real-time AI guidance during live video surveys, and an admin console for playbooks and prompts. Added drawing over the live video and call rejoin, moved the AI assistant service from JavaScript to TypeScript and fixed transcription bugs.",
-      "**Messaging & scheduling:** added Twilio SMS delivery tracking, so coordinators see failed messages and can resend them in one click, and built survey scheduling for coordinators and customers.",
-      "**Insurance platform:** worked on the inspections and claims back office, which includes a 3D floor-plan editor (React 19, Babylon.js): project lifecycle controls, reviewer notes, new room types, resizable tables and the API behind them.",
-      "**Component library:** built new shared React components and worked on a design-system and accessibility overhaul (keyboard navigation, accessible names, colour contrast, custom lint rules) that was rolled out across the company's apps and documented in Storybook.",
+      "**Moving claims:** developed features across the React apps and the backend API, including listing and detail pages, a status workflow, agent assignment with email notifications, claim limits, barcode recognition from photos, configurable Excel reports, and a multilingual app where customers file a claim.",
+      "**Partner integration:** wrote from scratch a TypeScript (Bun) service that files claims in a van line partner's system through Playwright browser automation. It takes jobs from an AWS SQS queue, retries failed submissions and raises an alert when something breaks.",
+      "**Smart Consult & Teleprompter:** created the UI that shows agents AI guidance in real time during video surveys, plus an admin console for playbooks and prompts. Added drawing over the video feed and call rejoin, migrated the AI assistant service from JavaScript to TypeScript and fixed transcription bugs.",
+      "**Messaging & scheduling:** added Twilio SMS delivery tracking, so coordinators see failed messages and can resend them in one click, and implemented survey scheduling for both staff and customers.",
+      "**Insurance platform:** extended the inspections back office, which includes a 3D floor-plan editor (React 19, Babylon.js), with project lifecycle controls, reviewer notes, new room types and resizable tables, together with the endpoints they rely on.",
+      "**Component library:** added shared React components and contributed to a design-system and accessibility overhaul (keyboard navigation, screen-reader labels, colour contrast, custom lint rules), rolled out across the company's apps and documented in Storybook.",
       "**Security:** closed an endpoint that exposed customer data without authentication, and patched XSS and open-redirect vulnerabilities by upgrading dependencies."
-    ]
+    ],
+    "stack": ["React", "TypeScript", "Vite", "TanStack Query", "Storybook", "Node.js", "PHP", "MongoDB", "AWS", "Twilio"]
   },
   {
     "company": "Gladiators",
@@ -23,10 +24,11 @@
     "employment": "Freelance (project on hold)",
     "duration": "03.10.2024 - 01.03.2026",
     "bullets": [
-      "Wrote most of the game's backend in ASP.NET Core 8 (CQRS with MediatR, EF Core, MySQL): authentication with refresh tokens, players, heroes, equipment, crafting, the shop and buildings.",
-      "Built tournaments (brackets, round-robin, group stages) and campaigns, real-time chat and notifications with SignalR, and background jobs with Hangfire.",
-      "Packaged the service in Docker and deployed it to Kubernetes on Google Cloud."
-    ]
+      "Wrote most of the server side following CQRS: authentication with refresh tokens, players, heroes, equipment, crafting, the shop and buildings.",
+      "Built tournaments (brackets, round-robin, group stages) and campaigns, chat and in-game notifications, and background jobs.",
+      "Containerized the service and deployed it to a Kubernetes cluster on Google Cloud."
+    ],
+    "stack": ["ASP.NET Core 8", "EF Core", "MySQL", "MediatR", "SignalR", "Hangfire", "Docker", "Kubernetes"]
   },
   {
     "company": "Cardmates",
@@ -35,7 +37,8 @@
     "employment": "Full-time, remote",
     "duration": "01.12.2024 - 01.07.2025",
     "bullets": [
-      "Redesigned the home page, search and recommendation blocks for desktop and mobile in an ASP.NET Core MVC app (Razor, Less, jQuery) available in four languages."
-    ]
+      "Redesigned the home page, search and recommendation blocks for desktop and mobile on a site available in four languages."
+    ],
+    "stack": ["ASP.NET Core MVC", "Razor", "Less", "jQuery"]
   }
 ]

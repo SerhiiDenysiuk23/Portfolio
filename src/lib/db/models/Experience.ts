@@ -5,7 +5,7 @@ import { dateRangeFields, stringList } from './shared';
 const experienceSchema = new Schema(
   {
     company: { type: String, required: true, trim: true },
-    /** e.g. "outsourcing for Yembo" */
+    /** e.g. "outstaffed to Yembo" */
     companyNote: { type: String, trim: true },
     role: { type: String, required: true, trim: true },
     /** e.g. "Full-time, office · Zhytomyr" or "Freelance" */
@@ -15,6 +15,8 @@ const experienceSchema = new Schema(
     description: { type: String, trim: true },
     /** Achievements. "**Lead-in:** text" renders the lead-in in bold. */
     bullets: stringList,
+    /** Technologies used in this job, shown as one "Stack:" line. */
+    stack: stringList,
     showInCv: { type: Boolean, default: true },
   },
   { timestamps: true },

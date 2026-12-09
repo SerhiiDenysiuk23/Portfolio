@@ -28,6 +28,11 @@ const Experience = ({ items }: { items: ExperienceType[] }) => {
               })}
             </ul>
           )}
+          {item.stack.length > 0 && (
+            <div className="experience-stack">
+              <b>Stack:</b> {item.stack.join(', ')}
+            </div>
+          )}
         </div>
       ))}
     </div>

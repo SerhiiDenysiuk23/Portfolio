@@ -95,6 +95,7 @@ export async function getExperienceFormValues(id: string): Promise<ExperienceFor
     endDate: dateToInput(doc.endDate),
     description: doc.description ?? '',
     bullets: doc.bullets.join('\n'),
+    stack: (doc.stack ?? []).join(', '),
     showInCv: doc.showInCv,
   };
 }
