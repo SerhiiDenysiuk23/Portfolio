@@ -37,14 +37,32 @@
 
 .card{
   position: relative;
+  // Every card has the same shape, with or without a screenshot.
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
   &__image{
     width: 100%;
     height: 100%;
     img{
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top;
     }
+  }
+
+  &__placeholder{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+    background: $primary;
+    color: $primary-font-color;
+    font-size: 20px;
+    text-align: center;
   }
 
   &__content{
@@ -83,6 +101,10 @@
     background-color: $primary-full-transparent;
     text-align: left;
     animation: detailsAnimateReverse 300ms linear;
+
+    @media screen and (max-width: 1117px) and (min-width: 1015px){
+      font-size: 11px;
+    }
 
     span {
       position: absolute;

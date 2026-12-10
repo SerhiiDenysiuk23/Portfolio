@@ -22,9 +22,11 @@ const ProjectCard: React.FC<{project: ProjectType}> = ({project}) => {
   return (
     <div onMouseLeave={() => {setIsExpanded(false)}} className={'card'}>
       <div className={'card__image'}>
-        {project.screenshotUrl && (
+        {project.screenshotUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- plain img keeps the existing card layout
           <img src={project.screenshotUrl} alt={`${project.name} screenshot`}/>
+        ) : (
+          <div className={'card__placeholder'}>{project.name}</div>
         )}
       </div>
       <div className={'card__content'}>

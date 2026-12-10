@@ -27,10 +27,11 @@
   padding: 50px 0;
   gap: 1em;
   justify-content: space-between;
+  text-align: center;
 }
 
 .column {
-  //line-height: 2em;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 20px;

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Contacts } from '@/types/content';
 import { displayUrl } from '@/lib/format';
 import TelegramIcon from './icons/TelegramIcon';
@@ -5,6 +6,7 @@ import EmailIcon from './icons/EmailIcon';
 import GithubIcon from './icons/GithubIcon';
 import PhoneIcon from './icons/PhoneIcon';
 import LinkedInIcon from './icons/LinkedInIcon';
+import CvIcon from './icons/CvIcon';
 
 const Footer = ({ contacts }: { contacts: Contacts }) => {
   return (
@@ -32,6 +34,10 @@ const Footer = ({ contacts }: { contacts: Contacts }) => {
             <TelegramIcon />
             <div>@{contacts.telegram}</div>
           </a>
+          <Link href="/cv">
+            <CvIcon />
+            <div>CV</div>
+          </Link>
         </div>
       </section>
     </footer>

@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: 'Full-stack developer portfolio of Serhii Denysiuk',
   manifest: '/manifest.json',
   icons: { icon: '/favicon.ico', apple: '/logo192.png' },
+  // Site-ownership check for the Freelancehunt profile.
+  other: { freelancehunt: '9c99a6b0fd04bc9' },
 };
 
 // The portfolio and the CV are separate root layouts on purpose: their global

@@ -6,6 +6,7 @@
     "cvDescription": "This site: portfolio and CV pages generated from a database, plus an admin panel behind GitHub sign-in where I edit projects, experience and this CV.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/Portfolio",
     "deployLink": "https://serhiidenysiukportfolio.netlify.app/",
+    "screenshotUrl": "/media/screenshots/portfolio.png",
     "stack": ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Auth.js", "Zod", "SCSS", "Netlify"],
     "showInCv": true
   },
@@ -129,6 +130,7 @@
     "name": "Marketing corporation",
     "description": "Company landing page with a three.js 3D animation and a job application form (Formspree).",
     "deployLink": "https://marketingcorporation.com.ua/",
+    "screenshotUrl": "/media/screenshots/marketing-corp.png",
     "stack": ["TypeScript", "React", "Redux", "Three.js", "react-slick", "Formspree", "SCSS"]
   }
 ]
