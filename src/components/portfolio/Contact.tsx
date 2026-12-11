@@ -40,7 +40,13 @@ const Contact = ({ contacts }: { contacts: Contacts }) => {
       <ul className="contact__channels">
         {channels.map((channel) => (
           <li key={channel.label}>
-            <a href={channel.href} className="channel" {...channel.props}>
+            <a
+              href={channel.href}
+              className="channel"
+              data-track-type="contact_click"
+              data-track-target={channel.label.toLowerCase()}
+              {...channel.props}
+            >
               <span className="channel__icon">{channel.icon}</span>
               <span className="channel__text">
                 <span className="channel__label">{channel.label}</span>
@@ -53,10 +59,10 @@ const Contact = ({ contacts }: { contacts: Contacts }) => {
       </ul>
 
       <div className="contact__more">
-        <a href={contacts.github} {...external}>
+        <a href={contacts.github} data-track-type="contact_click" data-track-target="github" {...external}>
           <GithubIcon /> {displayUrl(contacts.github)}
         </a>
-        <CvDownload className="button button--small">
+        <CvDownload className="button button--small" place="contact">
           <DownloadIcon /> Download CV
         </CvDownload>
       </div>

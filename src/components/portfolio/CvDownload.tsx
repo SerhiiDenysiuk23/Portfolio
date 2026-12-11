@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { trackEvent } from '@/lib/stats/client';
 
 // Page link (Ctrl/middle click, iOS, no JS) vs. the printable version with the phone number.
 const CV_URL = '/cv';
@@ -17,7 +18,14 @@ const isIos = () =>
  * iframe on the first click, so the PDF is always up to date and its text
  * stays selectable. Ctrl/middle click, no JavaScript and iOS: a plain link to /cv.
  */
-const CvDownload = ({ className, children }: { className?: string; children: ReactNode }) => {
+type Props = {
+  className?: string;
+  children: ReactNode;
+  /** Which button it was (header, hero, contact...), for the visit statistics. */
+  place: string;
+};
+
+const CvDownload = ({ className, children, place }: Props) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [requested, setRequested] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -39,6 +47,7 @@ const CvDownload = ({ className, children }: { className?: string; children: Rea
   };
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    trackEvent('cv_download', { target: place });
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || isIos()) return;
     event.preventDefault();
     if (loading) return;

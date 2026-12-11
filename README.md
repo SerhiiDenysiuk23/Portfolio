@@ -37,6 +37,7 @@ MongoDB via Mongoose, all reads go through `src/lib/data.ts`.
 | `projects` | One document per project: dates, links, stack, `published`, `featured` (large card on the portfolio), `kind` (client / study / volunteer / test, labels and groups the cards), `showInCv` / `cvCompact` |
 | `experiences` | Jobs for the CV and the portfolio: company, role, dates, description, achievement bullets (`**Lead-in:** text`) |
 | `profiles` | A single document: name, intro (`about`), CV summary, contacts, skill groups (shared by the CV and the portfolio), education, languages |
+| `stat_events` | Visit statistics: page views, CV downloads, contact and project-link clicks (see below); deleted after 365 days |
 
 Projects are sorted by `startDate` (newest first); undated projects go last. A project without `endDate` is shown as "present".
 
@@ -53,6 +54,12 @@ Every admin page and server action must call `requireAdmin()` from `src/lib/auth
 From the admin you can create, edit, hide and delete projects (with screenshot upload) and experience entries, and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
 
 Uploaded screenshots are served from `/uploads/<key>`. They are stored in Netlify Blobs when running on Netlify, and in `.data/uploads/` (gitignored) locally; force either with `UPLOADS_STORAGE=netlify|local`.
+
+### Visit statistics
+
+`/admin/stats` shows page views per day, visitors, where they came from, countries, devices, CV downloads (by button) and clicks on contacts and project links, plus the latest events. The public pages send small beacons to `POST /api/stats` (`src/components/StatsTracker.tsx`, `src/lib/stats/client.ts`).
+
+Privacy: no cookies and no third-party scripts. IP addresses are not stored; the visitor id is a hash of IP + user agent + the current date + `AUTH_SECRET`, so it only tells visitors apart within one day. Bots, requests from other origins and your own visits while signed in to the admin are ignored. A TTL index deletes events after 365 days. Country comes from Netlify's geo headers, so it is "Unknown" locally.
 
 ## Deployment (Netlify)
 

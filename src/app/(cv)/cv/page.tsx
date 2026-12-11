@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CvDocument from '@/components/cv/CvDocument';
+import StatsTracker from '@/components/StatsTracker';
 import { getCvExperiences, getCvProjects, getProfile } from '@/lib/data';
 
 export const revalidate = 3600;
@@ -13,5 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 /** CV page without the phone number; /cv/print adds it for the PDF. */
 export default async function CvPage() {
   const [profile, experiences, projects] = await Promise.all([getProfile(), getCvExperiences(), getCvProjects()]);
-  return <CvDocument profile={profile} experiences={experiences} projects={projects} showPhone={false} />;
+  return (
+    <>
+      <StatsTracker />
+      <CvDocument profile={profile} experiences={experiences} projects={projects} showPhone={false} />
+    </>
+  );
 }

@@ -17,17 +17,31 @@ const Hero = ({ profile }: { profile: Profile }) => (
       <p className="hero__lead">{profile.about}</p>
 
       <div className="hero__actions">
-        <CvDownload className="button button--primary">
+        <CvDownload className="button button--primary" place="hero">
           <DownloadIcon /> Download CV
         </CvDownload>
         <a className="button" href="#contact">
           Get in touch
         </a>
         <div className="hero__social">
-          <a href={profile.contacts.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <a
+            href={profile.contacts.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            data-track-type="contact_click"
+            data-track-target="github"
+          >
             <GithubIcon />
           </a>
-          <a href={profile.contacts.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a
+            href={profile.contacts.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            data-track-type="contact_click"
+            data-track-target="linkedin"
+          >
             <LinkedInIcon />
           </a>
         </div>

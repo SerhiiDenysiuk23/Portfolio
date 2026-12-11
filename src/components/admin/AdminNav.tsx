@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/admin/projects', label: 'Projects' },
   { href: '/admin/experience', label: 'Experience' },
   { href: '/admin/profile', label: 'Profile' },
+  { href: '/admin/stats', label: 'Stats' },
 ];
 
 export default function AdminNav() {

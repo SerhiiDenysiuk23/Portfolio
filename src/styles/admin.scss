@@ -390,3 +390,212 @@ h1 {
     border: 1px solid $primary;
   }
 }
+
+/* ---------- stats ---------- */
+
+// Single chart series colour, validated (dataviz palette check) against both
+// admin surfaces: lightness band, chroma and >= 3:1 contrast.
+$chart-series: #8b7cf0;
+
+.stats-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid $primary;
+  border-radius: 999px;
+  overflow: hidden;
+
+  a {
+    padding: 6px 14px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+
+    &:hover {
+      background: rgba($primary-font-color, .06);
+    }
+
+    &.active {
+      background: $primary;
+    }
+  }
+}
+
+.chart {
+  margin: 24px 0;
+  padding: 16px 16px 8px;
+  background: $primary;
+  border-radius: 8px;
+
+  &__title {
+    margin-bottom: 12px;
+    font-size: 14px;
+    opacity: .8;
+  }
+
+  &__plot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    height: 220px;
+    padding-bottom: 24px;
+  }
+
+  &__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12px;
+    line-height: 1;
+    text-align: right;
+    opacity: .6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__bars {
+    display: grid;
+    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+    height: 100%;
+    list-style: none;
+    border-bottom: 1px solid rgba($primary-font-color, .3);
+    // Recessive grid lines at the top and the middle of the scale.
+    background-image:
+      linear-gradient(rgba($primary-font-color, .08), rgba($primary-font-color, .08)),
+      linear-gradient(rgba($primary-font-color, .08), rgba($primary-font-color, .08));
+    background-size: 100% 1px;
+    background-position: 0 0, 0 50%;
+    background-repeat: no-repeat;
+  }
+
+  &__slot {
+    position: relative;
+    height: 100%;
+  }
+
+  // The whole column is the hover / focus target, not just the bar.
+  &__hit {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 1px; // 2px gap between neighbouring bars
+    outline: none;
+
+    &:hover .chart__bar,
+    &:focus-visible .chart__bar {
+      filter: brightness(1.2);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: $background;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      background: rgba($primary-font-color, .06);
+    }
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: 24px;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: $chart-series;
+  }
+
+  &__tick {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: .6;
+  }
+
+  &__table {
+    margin-top: 8px;
+    font-size: 14px;
+
+    summary {
+      cursor: pointer;
+      opacity: .7;
+    }
+  }
+}
+
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.count-list {
+  padding: 16px;
+  background: $primary;
+  border-radius: 8px;
+
+  h2 {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    font-size: 14px;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__meter {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba($primary-font-color, .1);
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+      background: $chart-series;
+    }
+  }
+}

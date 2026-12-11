@@ -46,7 +46,7 @@ const SiteHeader = ({ name }: { name: string }) => {
               </li>
             ))}
           </ul>
-          <CvDownload className="button button--small">
+          <CvDownload className="button button--small" place="header">
             <DownloadIcon /> CV
           </CvDownload>
         </nav>
@@ -73,7 +73,7 @@ const SiteHeader = ({ name }: { name: string }) => {
             </li>
           ))}
           <li>
-            <CvDownload className="button button--primary">
+            <CvDownload className="button button--primary" place="mobile menu">
               <DownloadIcon /> Download CV
             </CvDownload>
           </li>

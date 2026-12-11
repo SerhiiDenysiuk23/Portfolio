@@ -5,6 +5,7 @@ import ExperienceList from '@/components/portfolio/ExperienceList';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import SkillGroups from '@/components/portfolio/SkillGroups';
 import Contact from '@/components/portfolio/Contact';
+import StatsTracker from '@/components/StatsTracker';
 import { getCvExperiences, getProfile, getProjects } from '@/lib/data';
 
 // Static page, rebuilt from the database at most once an hour; saving in the
@@ -16,6 +17,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <StatsTracker />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
