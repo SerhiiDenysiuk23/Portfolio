@@ -1,49 +1,80 @@
-### Link: https://serhiidenysiukportfolio.netlify.app
+# Portfolio & CV
 
+Personal portfolio site and printable CV, built with Next.js (App Router), TypeScript and SCSS.
 
-# Getting Started with Create React App
+## Routes
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+| Route | Description |
+| ----- | ----------- |
+| `/`   | Portfolio: intro, experience, projects (featured first), skills, contact; light/dark follows the OS |
+| `/cv` | One-page CV, styled for printing / saving as PDF |
+| `/cv/print` | Same CV including the phone number; the portfolio's CV link prints it as PDF (not indexed) |
+| `/admin` | Content management (GitHub sign-in, single admin) |
 
-## Available Scripts
+Each area has its own root layout (`src/app/(portfolio)`, `(cv)`, `(admin)`), so each loads only its own global stylesheet.
 
-In the project directory, you can run:
+## Development
 
-### `npm start`
+Requires Node.js 20.9+ (an LTS release, 22 or 24, is recommended) and MongoDB.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install
+cp .env.example .env.local   # set MONGODB_URI
+npm run seed                 # fill an empty database with the initial content
+npm run dev                  # http://localhost:3000
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Other scripts: `npm run build`, `npm run lint`, `npm run seed -- --reset` (wipes projects and profile, then re-seeds).
 
-### `npm test`
+`next build` prerenders the pages from the database, so `MONGODB_URI` must be reachable at build time.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Data
 
-### `npm run build`
+MongoDB via Mongoose, all reads go through `src/lib/data.ts`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Collection | Contents |
+| ---------- | -------- |
+| `projects` | One document per project: dates, links, stack, `published`, `featured` (large card on the portfolio), `kind` (client / study / volunteer / test, labels and groups the cards), `showInCv` / `cvCompact` |
+| `experiences` | Jobs for the CV and the portfolio: company, role, dates, description, achievement bullets (`**Lead-in:** text`) |
+| `profiles` | A single document: name, intro (`about`), CV summary, contacts, skill groups (shared by the CV and the portfolio), education, languages |
+| `stat_events` | Visit statistics: page views, CV downloads, contact and project-link clicks (see below); deleted after 365 days |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Projects are sorted by `startDate` (newest first); undated projects go last. A project without `endDate` is shown as "present".
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Pages are static and regenerated from the database at most once an hour.
 
-### `npm run eject`
+The initial content lives in `scripts/seed-data/` and `scripts/seed.ts`.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Admin
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`/admin` is protected with Auth.js (GitHub OAuth). Only the GitHub account whose numeric id equals `ADMIN_GITHUB_ID` can sign in; sessions are encrypted JWT cookies, so no user data is stored in the database. See `.env.example` for the required variables.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Every admin page and server action must call `requireAdmin()` from `src/lib/auth-guard.ts`.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+From the admin you can create, edit, hide and delete projects (with screenshot upload) and experience entries, and edit the profile (texts, contacts, skills, education, languages). Every save regenerates `/` and `/cv` immediately.
 
-## Learn More
+Uploaded screenshots are served from `/uploads/<key>`. They are stored in Netlify Blobs when running on Netlify, and in `.data/uploads/` (gitignored) locally; force either with `UPLOADS_STORAGE=netlify|local`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Visit statistics
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+`/admin/stats` shows page views per day, visitors, where they came from, countries, devices, CV downloads (by button) and clicks on contacts and project links, plus the latest events. The public pages send small beacons to `POST /api/stats` (`src/components/StatsTracker.tsx`, `src/lib/stats/client.ts`).
+
+Privacy: no cookies and no third-party scripts. IP addresses are not stored; the visitor id is a hash of IP + user agent + the current date + `AUTH_SECRET`, so it only tells visitors apart within one day. Bots, requests from other origins and your own visits while signed in to the admin are ignored. A TTL index deletes events after 365 days. Country comes from Netlify's geo headers, so it is "Unknown" locally.
+
+## Deployment (Netlify)
+
+Netlify builds the site with its Next.js adapter (`netlify.toml`, Node version from `.nvmrc`). Set these environment variables in the Netlify UI for all scopes (builds need the database to prerender pages):
+
+| Variable | Value |
+| -------- | ----- |
+| `MONGODB_URI` | MongoDB Atlas connection string (Atlas network access must allow `0.0.0.0/0`, Netlify has no static IPs) |
+| `AUTH_SECRET` | A new random secret, not the local one |
+| `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth App with redirect URI `https://<site>/api/auth/callback/github` |
+| `ADMIN_GITHUB_ID` | Numeric GitHub id of the admin |
+| `UPLOADS_STORAGE` | `netlify` |
+
+Seed an empty production database once from your machine (PowerShell):
+
+```powershell
+$env:MONGODB_URI = "<atlas connection string>"; npm run seed; Remove-Item Env:MONGODB_URI
+```

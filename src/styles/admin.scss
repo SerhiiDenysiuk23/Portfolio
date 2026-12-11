@@ -1,0 +1,601 @@
+@use "sass:color";
+
+// Admin palette (the original portfolio colours; the admin keeps its own look).
+$primary: rgb(63, 61, 76);
+$background: #292929;
+$primary-font-color: #faf8ff;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: $background;
+  color: $primary-font-color;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+.admin {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid $primary;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+  }
+}
+
+.button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid $primary-font-color;
+  border-radius: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: inherit;
+
+  &:hover {
+    background: $primary;
+  }
+
+  &--primary {
+    background: $primary-font-color;
+    color: $background;
+
+    &:hover {
+      background: color.adjust($primary-font-color, $lightness: -10%);
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+
+  &__item {
+    background: $primary;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  &__value {
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  &__label {
+    opacity: .7;
+  }
+}
+
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  &__card {
+    width: 100%;
+    max-width: 360px;
+    background: $primary;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  &__error {
+    background: rgba(220, 80, 80, .2);
+    border: 1px solid rgba(220, 80, 80, .6);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+.muted {
+  opacity: .7;
+}
+
+$danger: rgb(220, 80, 80);
+$success: rgb(90, 190, 120);
+$input-background: rgba(255, 255, 255, .06);
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 4px;
+
+  a {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    opacity: .75;
+
+    &:hover {
+      background: $primary;
+      opacity: 1;
+    }
+
+    &.active {
+      background: $primary;
+      opacity: 1;
+    }
+  }
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    margin-bottom: 0;
+  }
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: .5;
+    cursor: wait;
+  }
+
+  &--small {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  &--danger {
+    border-color: $danger;
+    color: $danger;
+
+    &:hover {
+      background: rgba($danger, .15);
+    }
+  }
+}
+
+/* ---------- table ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+
+  th,
+  td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid $primary;
+    vertical-align: middle;
+  }
+
+  th {
+    font-weight: 500;
+    opacity: .7;
+    font-size: 13px;
+  }
+
+  &__row--muted td:first-child {
+    opacity: .55;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
+
+.toggle {
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px dashed rgba($primary-font-color, .4);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: transparent;
+  color: inherit;
+  opacity: .7;
+
+  &--on {
+    border: 1px solid $success;
+    background: rgba($success, .15);
+    opacity: 1;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 860px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  &__group {
+    border: 1px solid $primary;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    legend {
+      padding: 0 6px;
+      font-weight: 600;
+    }
+  }
+
+  &__checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-size: 13px;
+    opacity: .8;
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    background: $input-background;
+    border: 1px solid $primary;
+    border-radius: 6px;
+    padding: 8px 10px;
+    width: 100%;
+
+    &:focus {
+      outline: 2px solid rgba($primary-font-color, .5);
+      outline-offset: 1px;
+    }
+  }
+
+  input[type='date'],
+  select {
+    color-scheme: dark;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  &__hint {
+    opacity: .6;
+  }
+
+  &__error {
+    color: $danger;
+  }
+
+  &--invalid {
+    input,
+    textarea {
+      border-color: $danger !important;
+    }
+  }
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.alert {
+  border-radius: 6px;
+  padding: 10px 14px;
+
+  &--error {
+    background: rgba($danger, .15);
+    border: 1px solid rgba($danger, .6);
+  }
+
+  &--success {
+    background: rgba($success, .15);
+    border: 1px solid rgba($success, .6);
+  }
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+
+  &__row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+  }
+}
+
+.screenshot-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  img {
+    max-width: 320px;
+    border-radius: 6px;
+    border: 1px solid $primary;
+  }
+}
+
+/* ---------- stats ---------- */
+
+// Single chart series colour, validated (dataviz palette check) against both
+// admin surfaces: lightness band, chroma and >= 3:1 contrast.
+$chart-series: #8b7cf0;
+
+.stats-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid $primary;
+  border-radius: 999px;
+  overflow: hidden;
+
+  a {
+    padding: 6px 14px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+
+    &:hover {
+      background: rgba($primary-font-color, .06);
+    }
+
+    &.active {
+      background: $primary;
+    }
+  }
+}
+
+.chart {
+  margin: 24px 0;
+  padding: 16px 16px 8px;
+  background: $primary;
+  border-radius: 8px;
+
+  &__title {
+    margin-bottom: 12px;
+    font-size: 14px;
+    opacity: .8;
+  }
+
+  &__plot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    height: 220px;
+    padding-bottom: 24px;
+  }
+
+  &__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12px;
+    line-height: 1;
+    text-align: right;
+    opacity: .6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__bars {
+    display: grid;
+    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+    height: 100%;
+    list-style: none;
+    border-bottom: 1px solid rgba($primary-font-color, .3);
+    // Recessive grid lines at the top and the middle of the scale.
+    background-image:
+      linear-gradient(rgba($primary-font-color, .08), rgba($primary-font-color, .08)),
+      linear-gradient(rgba($primary-font-color, .08), rgba($primary-font-color, .08));
+    background-size: 100% 1px;
+    background-position: 0 0, 0 50%;
+    background-repeat: no-repeat;
+  }
+
+  &__slot {
+    position: relative;
+    height: 100%;
+  }
+
+  // The whole column is the hover / focus target, not just the bar.
+  &__hit {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 1px; // 2px gap between neighbouring bars
+    outline: none;
+
+    &:hover .chart__bar,
+    &:focus-visible .chart__bar {
+      filter: brightness(1.2);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: $background;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      background: rgba($primary-font-color, .06);
+    }
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: 24px;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: $chart-series;
+  }
+
+  &__tick {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: .6;
+  }
+
+  &__table {
+    margin-top: 8px;
+    font-size: 14px;
+
+    summary {
+      cursor: pointer;
+      opacity: .7;
+    }
+  }
+}
+
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.count-list {
+  padding: 16px;
+  background: $primary;
+  border-radius: 8px;
+
+  h2 {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    font-size: 14px;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__meter {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba($primary-font-color, .1);
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+      background: $chart-series;
+    }
+  }
+}

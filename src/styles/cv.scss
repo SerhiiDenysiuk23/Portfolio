@@ -1,0 +1,210 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5em;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 10px;
+}
+
+main {
+  padding: 1.27cm;
+}
+
+h1, h2, h3 {
+  text-transform: uppercase;
+  padding: 5px 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 11px;
+  opacity: .5;
+}
+
+h3 {
+  font-size: 15px;
+  opacity: .5;
+  border-bottom: 1px dashed black;
+}
+
+a {
+  color: inherit;
+  //text-decoration: none;
+}
+
+#location svg {
+  fill: rgba(0, 0, 0, 0.4);
+}
+
+svg {
+  fill: white;
+  height: 1em;
+  width: 1em;
+  transform: translateY(15%);
+  margin-right: 5px;
+}
+
+.info-block {
+  margin: 10px 0;
+}
+
+#summary {
+  white-space: pre-line;
+  margin: 10px 0;
+  line-height: 1.5em;
+}
+
+#contacts {
+  width: 100%;
+  padding: 0 20px;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.contacts-content div {
+  margin: 15px 0;
+}
+
+/* dates / employment type next to titles */
+.item-meta {
+  font-weight: normal;
+  opacity: .6;
+}
+
+/* ---------- skills ---------- */
+
+.skill-groups {
+  list-style: none;
+  margin-top: .5em;
+
+  li {
+    margin: .15em 0;
+  }
+}
+
+/* ---------- experience ---------- */
+
+.experience {
+  margin-top: 10px;
+}
+
+.experience-header {
+  font-size: 11px;
+}
+
+.experience-company,
+.experience-role {
+  font-weight: bold;
+}
+
+.experience-note {
+  opacity: .7;
+}
+
+.experience-description {
+  margin: .2em 0;
+  font-style: italic;
+}
+
+.experience-bullets {
+  margin-left: 1rem;
+
+  li {
+    margin: .2em 0;
+  }
+}
+
+.experience-stack {
+  margin-top: .3em;
+}
+
+/* ---------- projects ---------- */
+
+#projects * {
+  line-height: 1.7em;
+}
+
+.project-title {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.projects-earlier,
+.projects-more {
+  margin-top: 10px;
+}
+
+#education {
+  font-weight: bold;
+}
+
+.education-item {
+  margin: 1em 0;
+}
+
+.university, .date-edu {
+  display: inline-block;
+}
+
+.date-edu {
+  opacity: .5;
+  margin-left: 1em;
+  font-weight: normal;
+}
+
+#languages-block {
+  list-style: none;
+  margin-top: 1em;
+}
+
+#languages-block li {
+  display: inline-block;
+  margin-right: 2em;
+}
+
+// Same 1.27cm margins on every printed page, whatever the print dialog's
+// "Margins" setting is: the page itself has no margin (which also drops the
+// browser's date/URL header and footer) and main's padding is repeated on
+// each page instead of only at the start and end of the document.
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  main {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  #contacts {
+    background: rgba(0, 0, 0, 0.4);
+    // print the dark contacts bar even when "Background graphics" is off
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  // Keep headings with their content and avoid splitting entries across pages.
+  h3,
+  .experience-header,
+  .item-meta,
+  .experience-description,
+  .project-title {
+    break-after: avoid;
+  }
+
+  li,
+  .project,
+  .education-item {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,143 @@
+/* ---------- skills ---------- */
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-group {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.skill-group__name {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skill-group .tag {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ---------- contact ---------- */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.contact__channels {
+  display: grid;
+  // minmax(0, 1fr): long values (the email) truncate instead of widening the column.
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.15s, transform 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+
+    .channel__arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+  }
+
+}
+
+.channel__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 22px;
+}
+
+.channel__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.channel__label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.channel__value {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  // Wrap long values (the email on phones) instead of cutting them off.
+  overflow-wrap: anywhere;
+}
+
+.channel__arrow {
+  color: var(--muted);
+  font-size: 20px;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.contact__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  color: var(--muted);
+  font-size: 15px;
+
+  > a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+    transition: color 0.15s;
+
+    svg {
+      font-size: 18px;
+    }
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .button {
+    color: var(--text);
+  }
+}
+

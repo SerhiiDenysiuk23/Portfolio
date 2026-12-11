@@ -1,0 +1,70 @@
+.hero {
+  padding-block: clamp(72px, 12vw, 136px) clamp(64px, 10vw, 112px);
+  // Soft accent glow on the right. closest-side keeps it inside the section,
+  // so it fades out before any edge and leaves no visible seams.
+  background: radial-gradient(closest-side circle at 80% 50%, var(--accent-soft), transparent);
+}
+
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.hero__title {
+  margin-top: 16px;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero__lead {
+  max-width: 620px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.hero__social {
+  display: flex;
+  gap: 4px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 22px;
+    transition: color 0.15s, background-color 0.15s;
+
+    &:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+  }
+}

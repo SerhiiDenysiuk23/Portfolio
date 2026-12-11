@@ -1,0 +1,154 @@
+[
+  {
+    "name": "TastyHere",
+    "kind": "study",
+    "featured": true,
+    "duration": "05.05.2025 - 14.06.2025",
+    "description": "My bachelor's thesis, built on my own: a recipe platform that estimates what each dish costs from current supermarket prices. A Python scraper collects products from the Silpo online store into MongoDB and groups them into ingredients; the Next.js app works out each recipe's minimum, average and maximum cost with MongoDB aggregation pipelines, so recipes can be filtered by price. It also has sign-up with user roles, a recipe editor with steps and photos, reviews, search with filters, sorting and pagination, and an admin area for ingredients and tags. Both services run in Docker on Google Cloud.",
+    "cvDescription": "Bachelor's thesis, built solo: a recipe platform that estimates what each dish costs from current supermarket prices. A Python scraper collects products from an online grocery store, and MongoDB aggregation pipelines turn them into recipe costs that users can filter by. Includes a recipe editor, reviews, search, user roles and an admin area.",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/tastyhere",
+    "stack": ["Next.js", "TypeScript", "MongoDB", "Mongoose", "NextAuth", "Python", "Patchright", "Docker", "Google Cloud"],
+    "showInCv": true
+  },
+  {
+    "name": "Cardmates",
+    "kind": "client",
+    "published": false,
+    "duration": "01.12.2024 - 01.07.2025",
+    "description": "Poker community and affiliate platform in four languages. I redesigned the home page, search and poker-room recommendations for desktop and mobile.",
+    "stack": ["ASP.NET Core MVC", "Razor", "jQuery", "Less", "Gulp"]
+  },
+  {
+    "name": "Gladiators",
+    "kind": "client",
+    "featured": true,
+    "duration": "03.10.2024 - 01.03.2026",
+    "description": "Mobile online game. I wrote most of the backend: authentication, heroes, equipment, crafting, the shop, tournaments, and real-time chat and notifications. It uses CQRS with MediatR and Hangfire for background jobs, and runs in Docker on Kubernetes.",
+    "screenshotUrl": "/media/screenshots/gladiators.webp",
+    "stack": ["ASP.NET Core", "Entity Framework Core", "MySQL", "MediatR", "SignalR", "Hangfire", "xUnit", "Docker", "Kubernetes"]
+  },
+  {
+    "name": "Tech Store",
+    "kind": "client",
+    "featured": true,
+    "duration": "07.06.2024 - 05.09.2024",
+    "description": "Freelance project, built solo from the UI to the API: an online gadget store with a catalog, product pages, cart, orders, user accounts and an admin panel for products, categories and brands.",
+    "cvDescription": "Freelance project, built solo from the UI to the API: an online store with a product catalog, cart and orders, user accounts, and an admin panel for products, categories and brands.",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/tech-store",
+    "stack": ["Next.js", "TypeScript", "Redux Toolkit", "RxJS", "MongoDB", "Mongoose", "JWT", "SCSS"],
+    "showInCv": true
+  },
+  {
+    "name": "Re-Tech",
+    "kind": "client",
+    "duration": "17.05.2024 - 23.07.2024",
+    "description": "Freelance redesign of an online gadget store: responsive layouts, UI improvements and bug fixes.",
+    "cvDescription": "freelance store redesign, jQuery",
+    "deployLink": "https://re-tech.com.ua/",
+    "stack": ["HTML", "CSS", "Bootstrap 5", "jQuery"],
+    "showInCv": true,
+    "cvCompact": true
+  },
+  {
+    "name": "e-orenda",
+    "kind": "study",
+    "featured": true,
+    "duration": "30.04.2024 - 03.02.2025",
+    "description": "Team study project: a web app for tracking rent and utility payments. I built the server-side filters, charts, payment receipts and price lists, and fixed bugs across the app.",
+    "cvDescription": "Team study project: a web app for tracking rent and utility payments. I built the server-side filtering, charts, payment receipts and price lists.",
+    "deployLink": "https://www.e-orenda.com/",
+    "screenshotUrl": "/media/screenshots/e-orenda.webp",
+    "stack": ["Next.js", "React", "TypeScript", "Ant Design", "Redux Toolkit (RTK Query)", "MongoDB", "NextAuth", "SCSS"],
+    "showInCv": true
+  },
+  {
+    "name": "Money Tracker",
+    "kind": "study",
+    "duration": "06.03.2023 - 22.09.2023",
+    "description": "Mobile-first app for tracking expenses and income, built by a team during the Sana Commerce course. Thanks to CQRS and Event Sourcing, the app can show its state at any point in time. I was mainly responsible for budgets and also worked on categories and the UI.",
+    "cvDescription": "team course project, CQRS and Event Sourcing",
+    "deployLink": "https://money-tracker-production-7a87.up.railway.app/",
+    "githubLink": "https://github.com/botanick02/Money-Tracker",
+    "screenshotUrl": "/media/screenshots/money-tracker.webp",
+    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"],
+    "showInCv": true,
+    "cvCompact": true
+  },
+  {
+    "name": "D&L",
+    "kind": "client",
+    "duration": "11.08.2023 - 13.10.2023",
+    "description": "Restaurant website where you can browse the menu and order delivery. I built the whole front end from a Figma design. The project is on hold at the client's request.",
+    "cvDescription": "freelance restaurant site, React + TypeScript",
+    "deployLink": "https://deft-zabaione-f4be32.netlify.app/",
+    "screenshotUrl": "/media/screenshots/d_and_l.webp",
+    "stack": ["TypeScript", "React", "SCSS"],
+    "showInCv": true,
+    "cvCompact": true
+  },
+  {
+    "name": "UA DNA",
+    "kind": "volunteer",
+    "duration": "01.05.2023 - 24.07.2023",
+    "description": "Volunteer project that introduces people to Ukrainian culture. I built the Places, Brands and Solutions sections. The project is on hold for reasons outside the team's control.",
+    "cvDescription": "volunteer project, React + GraphQL",
+    "deployLink": "https://digitaldreamvolonteerproject.netlify.app/",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/DigitalDreamVolonteerProject",
+    "screenshotUrl": "/media/screenshots/ua-dna.webp",
+    "stack": ["TypeScript", "React", "Apollo Client", "SCSS", "GraphQL"],
+    "showInCv": true,
+    "cvCompact": true
+  },
+  {
+    "name": "Time Tracker",
+    "kind": "study",
+    "description": "Time-tracking web app built by a team during the Sana Commerce course. I built the user list with search, sorting, pagination and export to XLSX and PDF.",
+    "cvDescription": "course project, React + GraphQL + ASP.NET, 2022",
+    "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
+    "screenshotUrl": "/media/screenshots/time-tracker.webp",
+    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"]
+  },
+  {
+    "name": "Space News",
+    "kind": "test",
+    "description": "The latest space news in one feed.",
+    "deployLink": "https://spacenewssite.netlify.app",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/space-news-react",
+    "screenshotUrl": "/media/screenshots/space-news.webp",
+    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "SCSS"]
+  },
+  {
+    "name": "Exchange Rates",
+    "kind": "test",
+    "description": "Currency converter based on the National Bank of Ukraine's current exchange rates.",
+    "deployLink": "https://exchangeratesreact.netlify.app/",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/Exchange-rates-react",
+    "screenshotUrl": "/media/screenshots/exchange-rates.webp",
+    "stack": ["TypeScript", "React", "Redux", "CSS"]
+  },
+  {
+    "name": "To Do List",
+    "kind": "study",
+    "description": "My first solo project on the Sana Commerce course: a task manager with optional descriptions, deadlines and custom categories. It started as an ASP.NET MVC app; later I added a GraphQL API and a React front end.",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/ToDoList",
+    "screenshotUrl": "/media/screenshots/todolist.webp",
+    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET MVC", "Dapper", "MS SQL"]
+  },
+  {
+    "name": "Pokedex",
+    "kind": "test",
+    "description": "Browse Pokémon with their avatars, types and base stats. State is managed with useContext and useReducer.",
+    "deployLink": "https://luxury-squirrel-17d2ba.netlify.app/",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/pokedex",
+    "screenshotUrl": "/media/screenshots/pokedex.webp",
+    "stack": ["TypeScript", "React", "SCSS"]
+  },
+  {
+    "name": "Marketing corporation",
+    "kind": "client",
+    "description": "Company landing page with a three.js 3D animation and a job application form (Formspree).",
+    "deployLink": "https://marketingcorporation.com.ua/",
+    "screenshotUrl": "/media/screenshots/marketing-corp.webp",
+    "stack": ["TypeScript", "React", "Redux", "Three.js", "react-slick", "Formspree", "SCSS"]
+  }
+]

@@ -1,0 +1,14 @@
+# Netlify detects Next.js and applies its Next.js adapter automatically.
+# This file overrides the build settings from the Netlify UI (left over from the
+# Create React App version: `build` publish directory).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Node version comes from .nvmrc.
+#
+# Environment variables are set in the Netlify UI (Site configuration ->
+# Environment variables), not here: values in this file are visible in git
+# and are only available during the build, not to server functions.
+# Required: MONGODB_URI, AUTH_SECRET, AUTH_GITHUB_ID, AUTH_GITHUB_SECRET,
+#           ADMIN_GITHUB_ID, UPLOADS_STORAGE=netlify
