@@ -1,13 +1,11 @@
 [
   {
-    "name": "Portfolio & CV",
-    "duration": "07.12.2026 - present",
-    "description": "The site you are looking at: a full-stack Next.js app with MongoDB and an admin panel behind GitHub sign-in, where I manage projects, experience and my CV. Pages are static and rebuild whenever I change something.",
-    "cvDescription": "This site: portfolio and CV pages generated from a database, plus an admin panel behind GitHub sign-in where I edit projects, experience and this CV.",
-    "githubLink": "https://github.com/SerhiiDenysiuk23/Portfolio",
-    "deployLink": "https://serhiidenysiukportfolio.netlify.app/",
-    "screenshotUrl": "/media/screenshots/portfolio.png",
-    "stack": ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Auth.js", "Zod", "SCSS", "Netlify"],
+    "name": "TastyHere",
+    "duration": "05.05.2025 - 14.06.2025",
+    "description": "My bachelor's thesis, built on my own: a recipe platform that estimates what each dish costs from current supermarket prices. A Python scraper collects products from the Silpo online store into MongoDB and groups them into ingredients; the Next.js app works out each recipe's minimum, average and maximum cost with MongoDB aggregation pipelines, so recipes can be filtered by price. It also has sign-up with user roles, a recipe editor with steps and photos, reviews, search with filters, sorting and pagination, and an admin area for ingredients and tags. Both services run in Docker on Google Cloud.",
+    "cvDescription": "Bachelor's thesis, built solo: a recipe platform that estimates what each dish costs from current supermarket prices. A Python scraper collects products from an online grocery store, and MongoDB aggregation pipelines turn them into recipe costs that users can filter by. Includes a recipe editor, reviews, search, user roles and an admin area.",
+    "githubLink": "https://github.com/SerhiiDenysiuk23/tastyhere",
+    "stack": ["Next.js", "TypeScript", "MongoDB", "Mongoose", "NextAuth", "Python", "Patchright", "Docker", "Google Cloud"],
     "showInCv": true
   },
   {
@@ -27,7 +25,7 @@
     "name": "Tech Store",
     "duration": "07.06.2024 - 05.09.2024",
     "description": "Online gadget store, built to order as a course project: catalog, product pages, cart, orders, user accounts and an admin panel for products, categories and brands.",
-    "cvDescription": "Online store with a catalog, cart, orders, user accounts and an admin panel for products, categories and brands.",
+    "cvDescription": "Freelance project, built solo from the UI to the API: an online store with a product catalog, cart and orders, user accounts, and an admin panel for products, categories and brands.",
     "githubLink": "https://github.com/SerhiiDenysiuk23/tech-store",
     "stack": ["Next.js", "TypeScript", "Redux Toolkit", "RxJS", "MongoDB", "Mongoose", "JWT", "SCSS"],
     "showInCv": true
@@ -36,7 +34,7 @@
     "name": "Re-Tech",
     "duration": "17.05.2024 - 23.07.2024",
     "description": "Freelance redesign of an online gadget store: responsive layouts, UI improvements and bug fixes.",
-    "cvDescription": "freelance redesign, HTML/jQuery",
+    "cvDescription": "freelance store redesign, jQuery",
     "deployLink": "https://re-tech.com.ua/",
     "stack": ["HTML", "CSS", "Bootstrap 5", "jQuery"],
     "showInCv": true,
@@ -46,7 +44,7 @@
     "name": "e-orenda",
     "duration": "30.04.2024 - 03.02.2025",
     "description": "Team project for tracking rent and utility payments. I built the server-side filters, charts, payment receipts and price lists, and fixed bugs across the app.",
-    "cvDescription": "Web app for tracking rent and utility payments, developed in a team. I built the server-side filters, charts, receipts and price lists.",
+    "cvDescription": "Team-built web app for tracking rent and utility payments. I built the server-side filtering, charts, payment receipts and price lists.",
     "deployLink": "https://www.e-orenda.com/",
     "stack": ["Next.js", "React", "TypeScript", "Ant Design", "Redux Toolkit (RTK Query)", "MongoDB", "NextAuth", "SCSS"],
     "showInCv": true
@@ -55,18 +53,19 @@
     "name": "Money Tracker",
     "duration": "06.03.2023 - 22.09.2023",
     "description": "Mobile-first app for tracking expenses and income, built by a team during the Sana Commerce course. Thanks to CQRS and Event Sourcing, the app can show its state at any point in time. I was mainly responsible for budgets and also worked on categories and the UI.",
-    "cvDescription": "Expense tracker with CQRS and Event Sourcing, a group project from the Sana Commerce course. I was responsible for budgets.",
+    "cvDescription": "team course project, CQRS and Event Sourcing",
     "deployLink": "https://money-tracker-production-7a87.up.railway.app/",
     "githubLink": "https://github.com/botanick02/Money-Tracker",
     "screenshotUrl": "/media/screenshots/money-tracker.png",
     "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"],
-    "showInCv": true
+    "showInCv": true,
+    "cvCompact": true
   },
   {
     "name": "D&L",
     "duration": "11.08.2023 - 13.10.2023",
     "description": "Restaurant website where you can browse the menu and order delivery. I built the whole front end from a Figma design. The project is on hold at the client's request.",
-    "cvDescription": "restaurant ordering site, React/TS",
+    "cvDescription": "freelance restaurant site, React + TypeScript",
     "deployLink": "https://deft-zabaione-f4be32.netlify.app/",
     "screenshotUrl": "/media/screenshots/d_and_l.png",
     "stack": ["TypeScript", "React", "SCSS"],
@@ -91,9 +90,7 @@
     "cvDescription": "course project, React + GraphQL + ASP.NET, 2022",
     "githubLink": "https://github.com/lyamo-lme/TimeTrackerWebApp",
     "screenshotUrl": "/media/screenshots/time-tracker.jpg",
-    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"],
-    "showInCv": true,
-    "cvCompact": true
+    "stack": ["TypeScript", "React", "Redux", "RxJS", "redux-observable", "GraphQL", "SCSS", "ASP.NET", "Dapper", "MS SQL"]
   },
   {
     "name": "Space News",

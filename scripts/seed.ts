@@ -42,10 +42,10 @@ const profile = {
     },
     {
       name: 'Backend',
-      items: ['Next.js (App Router, Server Actions, Auth.js)', 'Node.js (Express, Socket.IO)', 'C#/.NET (ASP.NET Core, EF Core, MediatR, SignalR, Hangfire)', 'PHP 8 (REST APIs)'],
+      items: ['Next.js', 'Node.js (Express, Socket.IO)', 'C#/.NET (ASP.NET Core, EF Core, MediatR, SignalR, Hangfire)', 'PHP 8 (REST APIs)'],
     },
     { name: 'Databases', items: ['MongoDB', 'MySQL', 'MS SQL'] },
-    { name: 'DevOps', items: ['Docker', 'Kubernetes', 'AWS (SQS, S3)', 'GitHub Actions', 'CircleCI'] },
+    { name: 'DevOps', items: ['Docker', 'Kubernetes', 'AWS (SQS, S3)', 'Google Cloud', 'GitHub Actions', 'CircleCI'] },
     { name: 'AI tools', items: ['Claude Code', 'GitHub Copilot', 'Antigravity'] },
   ],
   education: [

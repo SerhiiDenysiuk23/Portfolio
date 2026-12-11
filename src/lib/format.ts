@@ -25,6 +25,18 @@ export function displayUrl(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 }
 
+/**
+ * Default file name for the saved CV PDF (browsers use the page title):
+ * ("Serhii Denysiuk", "Full-Stack Developer") -> "CV_Denysiuk_Serhii_FullStack".
+ */
+export function cvFileName(fullName: string, cvTitle?: string): string {
+  const words = fullName.trim().split(/\s+/).filter(Boolean);
+  const lastName = words.length > 1 ? words.pop() : undefined;
+  const role = (cvTitle ?? '').replace(/\b(developer|engineer)\b/gi, '').replace(/[^\p{L}\p{N}]/gu, '');
+  const clean = (part: string) => part.replace(/[^\p{L}\p{N}]/gu, '');
+  return ['CV', lastName, ...words, role].filter(Boolean).map((part) => clean(part!)).join('_');
+}
+
 /** "**Lead-in:** rest" -> { lead: "Lead-in:", text: "rest" }; plain text -> { text }. */
 export function splitBullet(bullet: string): { lead?: string; text: string } {
   const match = /^\*\*([\s\S]+?)\*\*\s*([\s\S]*)$/.exec(bullet);

@@ -8,7 +8,7 @@ Personal portfolio site and printable CV, built with Next.js (App Router), TypeS
 | ----- | ----------- |
 | `/`   | Portfolio: about, skills, projects, contacts |
 | `/cv` | One-page CV, styled for printing / saving as PDF |
-| `/cv/print` | Same CV including the phone number, for saving as PDF (admin only) |
+| `/cv/print` | Same CV including the phone number; the portfolio's CV link prints it as PDF (not indexed) |
 | `/admin` | Content management (GitHub sign-in, single admin) |
 
 Each area has its own root layout (`src/app/(portfolio)`, `(cv)`, `(admin)`), so each loads only its own global stylesheet.

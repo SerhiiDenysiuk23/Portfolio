@@ -124,4 +124,5 @@ export async function getProfileFormValues(): Promise<ProfileFormValues> {
 export function revalidatePublicPages() {
   revalidatePath('/');
   revalidatePath('/cv');
+  revalidatePath('/cv/print');
 }

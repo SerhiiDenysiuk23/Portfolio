@@ -171,7 +171,21 @@ svg {
   margin-right: 2em;
 }
 
+// Same 1.27cm margins on every printed page, whatever the print dialog's
+// "Margins" setting is: the page itself has no margin (which also drops the
+// browser's date/URL header and footer) and main's padding is repeated on
+// each page instead of only at the start and end of the document.
+@page {
+  size: A4;
+  margin: 0;
+}
+
 @media print {
+  main {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
   #contacts {
     background: rgba(0, 0, 0, 0.4);
     // print the dark contacts bar even when "Background graphics" is off
