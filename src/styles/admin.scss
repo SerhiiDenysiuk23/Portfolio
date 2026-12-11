@@ -1,5 +1,9 @@
 @use "sass:color";
-@use "portfolio/vars" as *;
+
+// Admin palette (the original portfolio colours; the admin keeps its own look).
+$primary: rgb(63, 61, 76);
+$background: #292929;
+$primary-font-color: #faf8ff;
 
 * {
   margin: 0;
@@ -297,6 +301,7 @@ h1 {
   }
 
   input:not([type='checkbox']),
+  select,
   textarea {
     font: inherit;
     color: inherit;
@@ -312,7 +317,8 @@ h1 {
     }
   }
 
-  input[type='date'] {
+  input[type='date'],
+  select {
     color-scheme: dark;
   }
 

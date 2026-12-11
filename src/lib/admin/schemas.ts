@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PROJECT_KINDS } from '@/lib/project-kinds';
 
 // Form <-> validation layer for the admin. "Form values" are the raw strings
 // the inputs hold; schemas turn them into data ready for the database.
@@ -37,6 +38,9 @@ export interface ProjectFormValues {
   /** Comma-separated */
   stack: string;
   published: boolean;
+  featured: boolean;
+  /** '' = not set */
+  kind: string;
   showInCv: boolean;
   cvDescription: string;
   cvCompact: boolean;
@@ -52,6 +56,8 @@ export const emptyProjectFormValues: ProjectFormValues = {
   deployLink: '',
   stack: '',
   published: true,
+  featured: false,
+  kind: '',
   showInCv: false,
   cvDescription: '',
   cvCompact: false,
@@ -67,6 +73,8 @@ export function readProjectForm(fd: FormData): ProjectFormValues {
     deployLink: text(fd, 'deployLink'),
     stack: text(fd, 'stack'),
     published: checked(fd, 'published'),
+    featured: checked(fd, 'featured'),
+    kind: text(fd, 'kind'),
     showInCv: checked(fd, 'showInCv'),
     cvDescription: text(fd, 'cvDescription'),
     cvCompact: checked(fd, 'cvCompact'),
@@ -90,6 +98,8 @@ export const projectSchema = z
     deployLink: optionalUrl,
     stack: z.string().transform(splitList(/[,\n]/)),
     published: z.boolean(),
+    featured: z.boolean(),
+    kind: z.preprocess(emptyToUndefined, z.enum(PROJECT_KINDS, { error: 'Pick a project type' }).optional()),
     showInCv: z.boolean(),
     cvDescription: optionalText(500),
     cvCompact: z.boolean(),
@@ -190,8 +200,6 @@ export interface ProfileFormValues {
     github: string;
     website: string;
   };
-  /** Portfolio skill tabs, one skill per line */
-  skills: { frontend: string; backend: string };
   cvSkills: CvSkillGroupFormRow[];
   education: EducationFormRow[];
   languages: LanguageFormRow[];
@@ -222,17 +230,11 @@ export function readProfileForm(fd: FormData): ProfileFormValues {
       github: text(fd, 'contacts.github'),
       website: text(fd, 'contacts.website'),
     },
-    skills: {
-      frontend: text(fd, 'skills.frontend'),
-      backend: text(fd, 'skills.backend'),
-    },
     cvSkills: readRows(fd, 'cvSkills', ['name', 'items'] as const),
     education: readRows(fd, 'education', ['institution', 'specialization', 'period'] as const),
     languages: readRows(fd, 'languages', ['name', 'level'] as const),
   };
 }
-
-const skillLines = z.string().transform(splitList(/\n/));
 
 export const profileSchema = z.object({
   fullName: required(100),
@@ -253,7 +255,6 @@ export const profileSchema = z.object({
     github: z.string().trim().pipe(httpUrl),
     website: z.string().trim().pipe(httpUrl),
   }),
-  skills: z.object({ frontend: skillLines, backend: skillLines }),
   cvSkills: z.array(
     z.object({
       name: required(50),

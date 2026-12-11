@@ -1,26 +1,54 @@
-import Header from '@/components/portfolio/Header';
-import AboutMe from '@/components/portfolio/AboutMe';
-import Skills from '@/components/portfolio/Skills';
-import Projects from '@/components/portfolio/Projects';
-import Footer from '@/components/portfolio/Footer';
-import { getProfile, getProjects } from '@/lib/data';
+import SiteHeader from '@/components/portfolio/SiteHeader';
+import Hero from '@/components/portfolio/Hero';
+import Section from '@/components/portfolio/Section';
+import ExperienceList from '@/components/portfolio/ExperienceList';
+import ProjectGrid from '@/components/portfolio/ProjectGrid';
+import SkillGroups from '@/components/portfolio/SkillGroups';
+import Contact from '@/components/portfolio/Contact';
+import { getCvExperiences, getProfile, getProjects } from '@/lib/data';
 
-// Static page, rebuilt from the database at most once an hour.
-// The admin panel (stage 4) will also revalidate it immediately on every change.
+// Static page, rebuilt from the database at most once an hour; saving in the
+// admin panel revalidates it immediately.
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
+  const [profile, experiences, projects] = await Promise.all([getProfile(), getCvExperiences(), getProjects()]);
 
   return (
     <>
-      <Header />
-      <main className="container">
-        <AboutMe text={profile.about} />
-        <Skills frontend={profile.skills.frontend} backend={profile.skills.backend} />
-        <Projects projects={projects} />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader name={profile.fullName} />
+      <main id="main">
+        <span id="top" />
+        <Hero profile={profile} />
+
+        {experiences.length > 0 && (
+          <Section id="experience" title="Experience">
+            <ExperienceList items={experiences} />
+          </Section>
+        )}
+
+        <Section id="projects" title="Projects" intro="Selected work first, then smaller projects grouped by type.">
+          <ProjectGrid projects={projects} />
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <SkillGroups groups={profile.cvSkills} />
+        </Section>
+
+        <Section id="contact" title="Get in touch">
+          <Contact contacts={profile.contacts} />
+        </Section>
       </main>
-      <Footer contacts={profile.contacts} />
+      <footer className="site-footer">
+        <div className="container">
+          <p>
+            © {new Date().getFullYear()} {profile.fullName}
+          </p>
+        </div>
+      </footer>
     </>
   );
 }

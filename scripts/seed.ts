@@ -13,8 +13,6 @@ import { ExperienceModel } from '../src/lib/db/models/Experience';
 import { ProfileModel } from '../src/lib/db/models/Profile';
 import projectList from './seed-data/project-list.json';
 import experienceList from './seed-data/experiences.json';
-import frontendSkills from './seed-data/fe-skills.json';
-import backendSkills from './seed-data/be-skills.json';
 
 loadEnvConfig(process.cwd());
 
@@ -25,7 +23,7 @@ const profile = {
   cvSummary:
     "I have 3+ years of experience building web applications, mainly with React and TypeScript on the front end and Node.js, PHP and .NET on the back end. For a year and a half I worked on the products of Yembo, an AI software company, where I became the go-to developer for moving claims and their integration with a partner's system. I'm at my best on complex interfaces and real-time features, and I care about clean, maintainable code that the rest of the team can easily build on.",
   about:
-    "my name is Serhii, and I'm a full-stack developer from Zhytomyr, Ukraine. I mostly work with React and TypeScript, and I'm just as comfortable on the server side with Node.js or .NET. I like taking a feature from idea to production and working closely with the people around me.",
+    "I build web applications end to end, mostly with React and TypeScript on the front end and Node.js, PHP or .NET on the back end. I care about clean, maintainable code and interfaces that are pleasant to use.",
   contacts: {
     email: 'serhiidenysiuk22@gmail.com',
     phone: '+380680030332',
@@ -34,7 +32,6 @@ const profile = {
     github: 'https://github.com/SerhiiDenysiuk23',
     website: 'https://serhiidenysiukportfolio.netlify.app/',
   },
-  skills: { frontend: frontendSkills, backend: backendSkills },
   cvSkills: [
     {
       name: 'Frontend',

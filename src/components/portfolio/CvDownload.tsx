@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef, useState, type MouseEvent } from 'react';
-import CvIcon from './icons/CvIcon';
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 
 // Page link (Ctrl/middle click, iOS, no JS) vs. the printable version with the phone number.
 const CV_URL = '/cv';
@@ -13,12 +12,12 @@ const isIos = () =>
   /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 /**
- * Footer "CV" link that opens the browser's print dialog for the CV
+ * "Download CV" link that opens the browser's print dialog for the CV
  * (Save as PDF) without leaving the page. The CV is loaded into a hidden
  * iframe on the first click, so the PDF is always up to date and its text
  * stays selectable. Ctrl/middle click, no JavaScript and iOS: a plain link to /cv.
  */
-const CvDownload = () => {
+const CvDownload = ({ className, children }: { className?: string; children: ReactNode }) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [requested, setRequested] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -58,9 +57,14 @@ const CvDownload = () => {
 
   return (
     <>
-      <a href={CV_URL} onClick={handleClick} aria-busy={loading} style={loading ? { cursor: 'progress' } : undefined}>
-        <CvIcon />
-        <div>CV</div>
+      <a
+        href={CV_URL}
+        className={className}
+        onClick={handleClick}
+        aria-busy={loading}
+        style={loading ? { cursor: 'progress' } : undefined}
+      >
+        {children}
       </a>
       {requested && (
         <iframe

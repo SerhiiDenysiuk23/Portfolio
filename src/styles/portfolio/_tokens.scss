@@ -1,0 +1,53 @@
+// Design tokens. Dark by default; the light palette follows the OS setting.
+// Text/background pairs keep at least 4.5:1 contrast (muted text included).
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0e1014;
+  --surface: #15181e;
+  --surface-2: #1c2028;
+  --border: #272c36;
+  --border-strong: #363c48;
+  --text: #e8eaef;
+  --muted: #98a0ae;
+  --accent: #a194ff;
+  --accent-hover: #b9b0ff;
+  --accent-contrast: #0e1014;
+  --accent-soft: rgb(161 148 255 / 0.12);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+
+  --font-body: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-display), var(--font-body);
+
+  --radius: 14px;
+  --radius-small: 8px;
+  --header-height: 64px;
+  --container: 1120px;
+  --gutter: 24px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg: #f7f7f9;
+    --surface: #ffffff;
+    --surface-2: #f0f1f4;
+    --border: #e2e4ea;
+    --border-strong: #cfd3db;
+    --text: #14161b;
+    --muted: #5a6170;
+    --accent: #5a45e0;
+    --accent-hover: #4733cc;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgb(90 69 224 / 0.08);
+    --shadow: 0 1px 2px rgb(20 22 27 / 0.06), 0 8px 24px rgb(20 22 27 / 0.06);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+  }
+}

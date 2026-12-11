@@ -6,7 +6,7 @@ Personal portfolio site and printable CV, built with Next.js (App Router), TypeS
 
 | Route | Description |
 | ----- | ----------- |
-| `/`   | Portfolio: about, skills, projects, contacts |
+| `/`   | Portfolio: intro, experience, projects (featured first), skills, contact; light/dark follows the OS |
 | `/cv` | One-page CV, styled for printing / saving as PDF |
 | `/cv/print` | Same CV including the phone number; the portfolio's CV link prints it as PDF (not indexed) |
 | `/admin` | Content management (GitHub sign-in, single admin) |
@@ -34,9 +34,9 @@ MongoDB via Mongoose, all reads go through `src/lib/data.ts`.
 
 | Collection | Contents |
 | ---------- | -------- |
-| `projects` | One document per project: dates, links, stack, `showInCv`, `published` |
-| `experiences` | Jobs for the CV: company, role, dates, description, achievement bullets (`**Lead-in:** text`) |
-| `profiles` | A single document: name, summary, contacts, portfolio and CV skills, education, languages |
+| `projects` | One document per project: dates, links, stack, `published`, `featured` (large card on the portfolio), `kind` (client / study / volunteer / test, labels and groups the cards), `showInCv` / `cvCompact` |
+| `experiences` | Jobs for the CV and the portfolio: company, role, dates, description, achievement bullets (`**Lead-in:** text`) |
+| `profiles` | A single document: name, intro (`about`), CV summary, contacts, skill groups (shared by the CV and the portfolio), education, languages |
 
 Projects are sorted by `startDate` (newest first); undated projects go last. A project without `endDate` is shown as "present".
 

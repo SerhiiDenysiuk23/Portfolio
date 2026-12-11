@@ -5,6 +5,7 @@ import { ProjectModel, type ProjectDoc } from '@/lib/db/models/Project';
 import { ExperienceModel, type ExperienceDoc } from '@/lib/db/models/Experience';
 import { ProfileModel } from '@/lib/db/models/Profile';
 import { formatDuration } from '@/lib/format';
+import { isProjectKind } from '@/lib/project-kinds';
 import type { ExperienceType, Profile, ProjectType } from '@/types/content';
 
 // Single entry point for site content. Returns plain objects (no Mongoose
@@ -27,6 +28,8 @@ function toProjectView(doc: ProjectRecord): ProjectType {
     stack: doc.stack,
     cvDescription: doc.cvDescription || doc.description,
     cvCompact: doc.cvCompact ?? false,
+    featured: doc.featured ?? false,
+    kind: isProjectKind(doc.kind) ? doc.kind : undefined,
   };
 }
 
@@ -103,10 +106,6 @@ export const getProfile = cache(async (): Promise<Profile> => {
       linkedin: contacts.linkedin,
       github: contacts.github,
       website: contacts.website,
-    },
-    skills: {
-      frontend: [...(doc.skills?.frontend ?? [])],
-      backend: [...(doc.skills?.backend ?? [])],
     },
     cvSkills: doc.cvSkills.map((group) => ({ name: group.name, items: [...group.items] })),
     education: doc.education.map((item) => ({

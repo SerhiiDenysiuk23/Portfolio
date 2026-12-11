@@ -1,5 +1,7 @@
 // View models: plain, serializable data passed from the data layer to components.
 
+import type { ProjectKind } from '@/lib/project-kinds';
+
 export interface ProjectType {
   id: string;
   name: string;
@@ -15,6 +17,9 @@ export interface ProjectType {
   /** CV text (falls back to `description`). */
   cvDescription: string;
   cvCompact: boolean;
+  /** Large card at the top of the portfolio's projects. */
+  featured: boolean;
+  kind?: ProjectKind;
 }
 
 export interface ExperienceType {
@@ -28,11 +33,6 @@ export interface ExperienceType {
   description?: string;
   bullets: string[];
   stack: string[];
-}
-
-export interface SkillGroups {
-  frontend: string[];
-  backend: string[];
 }
 
 export interface CvSkillGroup {
@@ -69,7 +69,6 @@ export interface Profile {
   cvSummary: string;
   about: string;
   contacts: Contacts;
-  skills: SkillGroups;
   cvSkills: CvSkillGroup[];
   education: EducationItem[];
   languages: LanguageItem[];

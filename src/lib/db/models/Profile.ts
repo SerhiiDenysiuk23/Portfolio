@@ -25,12 +25,7 @@ const profileSchema = new Schema(
       github: requiredString,
       website: requiredString,
     },
-    /** Portfolio page skill tabs. */
-    skills: {
-      frontend: stringList,
-      backend: stringList,
-    },
-    /** CV skills, grouped: "Frontend: React, TypeScript, ..." */
+    /** Skill groups shown in the CV and on the portfolio: "Frontend: React, TypeScript, ..." */
     cvSkills: [{ _id: false, name: requiredString, items: stringList }],
     education: [
       {

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Checkbox, Field, FormMessages } from './Field';
 import { initialFormState, type FormState } from '@/lib/admin/form-state';
 import type { ProjectFormValues } from '@/lib/admin/schemas';
+import { PROJECT_KINDS, PROJECT_KIND_LABELS } from '@/lib/project-kinds';
 
 type Action = (prev: FormState<ProjectFormValues>, formData: FormData) => Promise<FormState<ProjectFormValues>>;
 
@@ -50,6 +51,17 @@ export default function ProjectForm({ action, initialValues }: { action: Action;
         <input name="stack" defaultValue={values.stack} />
       </Field>
 
+      <Field label="Type" error={errors.kind} hint="Label on the portfolio card; groups the smaller cards">
+        <select name="kind" defaultValue={values.kind}>
+          <option value="">Not set</option>
+          {PROJECT_KINDS.map((kind) => (
+            <option key={kind} value={kind}>
+              {PROJECT_KIND_LABELS[kind]}
+            </option>
+          ))}
+        </select>
+      </Field>
+
       <fieldset className="form__group">
         <legend>Screenshot</legend>
         {values.screenshotUrl && (
@@ -71,6 +83,7 @@ export default function ProjectForm({ action, initialValues }: { action: Action;
 
       <div className="form__checkboxes">
         <Checkbox label="Published on the site" name="published" defaultChecked={values.published} />
+        <Checkbox label="Featured (large card on the portfolio)" name="featured" defaultChecked={values.featured} />
       </div>
 
       <fieldset className="form__group">

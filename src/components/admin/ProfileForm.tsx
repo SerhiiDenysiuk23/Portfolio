@@ -27,7 +27,7 @@ export default function ProfileForm({ action, initialValues }: { action: Action;
             <input name="location" defaultValue={values.location} required />
           </Field>
         </div>
-        <Field label="About me (portfolio)" error={errors.about} hint="The paragraph after “Welcome,” on the main page">
+        <Field label="Intro (portfolio)" error={errors.about} hint="One or two sentences under your name on the main page; also the page description in search results and link previews">
           <textarea name="about" defaultValue={values.about} rows={5} required />
         </Field>
       </fieldset>
@@ -72,7 +72,7 @@ export default function ProfileForm({ action, initialValues }: { action: Action;
       </fieldset>
 
       <fieldset className="form__group">
-        <legend>CV skills</legend>
+        <legend>Skills (CV and portfolio)</legend>
         <p className="muted">Each group is one line in the CV, e.g. “Frontend: React, TypeScript, …”.</p>
         <RowList
           rows={values.cvSkills}
@@ -89,19 +89,6 @@ export default function ProfileForm({ action, initialValues }: { action: Action;
             </>
           )}
         />
-      </fieldset>
-
-      <fieldset className="form__group">
-        <legend>Portfolio skills</legend>
-        <p className="muted">The FRONT-END / BACK-END tabs on the main page. One skill per line, in display order.</p>
-        <div className="form__row">
-          <Field label="Front-end" error={errors['skills.frontend']}>
-            <textarea name="skills.frontend" defaultValue={values.skills.frontend} rows={12} />
-          </Field>
-          <Field label="Back-end" error={errors['skills.backend']}>
-            <textarea name="skills.backend" defaultValue={values.skills.backend} rows={12} />
-          </Field>
-        </div>
       </fieldset>
 
       <fieldset className="form__group">
